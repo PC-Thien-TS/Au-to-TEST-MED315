@@ -49,6 +49,7 @@ Write-Host "Running MED315 smoke on ${Environment}: $($environmentUrls[$Environm
 
 Push-Location $uiSmoke
 try {
+  npx playwright install chromium
   npm run smoke -- @safeSmokeSpecs
   $testExit = $LASTEXITCODE
   if (Test-Path $report) {
