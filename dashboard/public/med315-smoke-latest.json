@@ -1,4 +1,1853 @@
 {
-  "available": false,
-  "result": null
+  "available": true,
+  "result": {
+    "project": "MED315",
+    "suite": "Web Smoke",
+    "environment": "STAGING",
+    "started_at": "2026-09-09T04:56:08.844Z",
+    "finished_at": "2026-09-09T04:56:08.844Z",
+    "duration_ms": 3381255,
+    "total": 206,
+    "passed": 201,
+    "failed": 4,
+    "skipped": 1,
+    "status": "failed",
+    "modules": [
+      {
+        "name": "Login",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 17640,
+        "status": "passed"
+      },
+      {
+        "name": "System",
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 151015,
+        "status": "passed"
+      },
+      {
+        "name": "Customer / Reception",
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 166293,
+        "status": "passed"
+      },
+      {
+        "name": "Cashier",
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 150947,
+        "status": "passed"
+      },
+      {
+        "name": "Clinic",
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 211594,
+        "status": "passed"
+      },
+      {
+        "name": "Warehouse",
+        "passed": 30,
+        "failed": 2,
+        "skipped": 0,
+        "duration_ms": 530747,
+        "status": "failed"
+      },
+      {
+        "name": "Clinical Services",
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 140345,
+        "status": "passed"
+      },
+      {
+        "name": "Pharmacy",
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 186391,
+        "status": "passed"
+      },
+      {
+        "name": "Vaccine",
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "duration_ms": 71390,
+        "status": "failed"
+      },
+      {
+        "name": "Lookup",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 82547,
+        "status": "passed"
+      },
+      {
+        "name": "Reports",
+        "passed": 47,
+        "failed": 1,
+        "skipped": 1,
+        "duration_ms": 803048,
+        "status": "failed"
+      },
+      {
+        "name": "Master Data",
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 455679,
+        "status": "passed"
+      },
+      {
+        "name": "SMS / ZNS",
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 145354,
+        "status": "passed"
+      },
+      {
+        "name": "Other",
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0,
+        "duration_ms": 268265,
+        "status": "passed"
+      }
+    ],
+    "tests": [
+      {
+        "title": "MED315 login opens and authenticates",
+        "module": "Login",
+        "spec_file": "med315/smoke/01-login.spec.ts",
+        "status": "passed",
+        "duration_ms": 17640,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhân viên",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 15045,
+        "artifacts": []
+      },
+      {
+        "title": "opens Vai trò người dùng",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 15900,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đổi mật khẩu",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 14786,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lịch sử người dùng",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 14268,
+        "artifacts": []
+      },
+      {
+        "title": "opens Người dùng",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 16153,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cấp key",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 14997,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phân quyền",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 15336,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cấu hình tích điểm",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 15493,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đánh giá",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 14646,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cập nhật giá",
+        "module": "System",
+        "spec_file": "med315/smoke/02-system.spec.ts",
+        "status": "passed",
+        "duration_ms": 14391,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khách hàng",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14575,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thẻ Thành viên/TT",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14746,
+        "artifacts": []
+      },
+      {
+        "title": "opens KM Thẻ TT",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14946,
+        "artifacts": []
+      },
+      {
+        "title": "opens Voucher",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14746,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tái khám",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 16168,
+        "artifacts": []
+      },
+      {
+        "title": "opens Sinh nhật",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 15199,
+        "artifacts": []
+      },
+      {
+        "title": "opens Điều chỉnh hẹn tiêm",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 15742,
+        "artifacts": []
+      },
+      {
+        "title": "opens Danh sách được phân bổ",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14394,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phân bổ khách hàng",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 15264,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chăm sóc khách hàng",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 15700,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phân bổ DSKH",
+        "module": "Customer / Reception",
+        "spec_file": "med315/smoke/03-customer-reception.spec.ts",
+        "status": "passed",
+        "duration_ms": 14813,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thu ngân",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 14949,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu thu",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 16751,
+        "artifacts": []
+      },
+      {
+        "title": "opens CSKH sau khám",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 18258,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đề nghị thẻ",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 18133,
+        "artifacts": []
+      },
+      {
+        "title": "opens Inbound Hotline",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 17998,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thẻ thành viên",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 17109,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thẻ Thanh toán",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 15713,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hóa đơn điện tử",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 15652,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lịch sử tiêm chủng",
+        "module": "Cashier",
+        "spec_file": "med315/smoke/04-cashier.spec.ts",
+        "status": "passed",
+        "duration_ms": 16384,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám Nhi",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 16734,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám Sản",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15281,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám Mắt",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15359,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám PHCN",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15126,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đo khúc xạ",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15842,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám sàng lọc",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15691,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khám sức khỏe",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15120,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nội thận",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15120,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu đăng ký khám",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 16517,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phòng Tâm lý gia",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15250,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phòng khám tâm thể",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 21536,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phòng Giáo dục đặc biệt",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 15473,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bán gói vaccine",
+        "module": "Clinic",
+        "spec_file": "med315/smoke/05-clinic.spec.ts",
+        "status": "passed",
+        "duration_ms": 18545,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhập kho",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "failed",
+        "duration_ms": 22250,
+        "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login/i\u001b[39m\nReceived string: \u001b[31m\"https://phongkham-stag.315healthcare.com\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" translate=\"no\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://phongkham-stag.315healthcare.com/login\"\u001b[22m\n",
+        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mpage\u001b[39m\u001b[2m).not.\u001b[22mtoHaveURL\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nExpected pattern: not \u001b[32m/\\/login/i\u001b[39m\nReceived string: \u001b[31m\"https://phongkham-stag.315healthcare.com\u001b[7m/login\u001b[27m\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"not toHaveURL\" with timeout 5000ms\u001b[22m\n\u001b[2m    14 × locator resolved to <html lang=\"en\" translate=\"no\">…</html>\u001b[22m\n\u001b[2m       - unexpected value \"https://phongkham-stag.315healthcare.com/login\"\u001b[22m\n\n    at loginMed315 (F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\shared\\auth.ts:44:26)\n    at F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\smoke\\06-warehouse.spec.ts:9:7",
+        "artifacts": [
+          {
+            "name": "screenshot",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--bf213-ehouse-smoke-opens-Nhập-kho\\test-failed-1.png",
+            "content_type": "image/png"
+          },
+          {
+            "name": "error-context",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--bf213-ehouse-smoke-opens-Nhập-kho\\error-context.md",
+            "content_type": "text/markdown"
+          },
+          {
+            "name": "trace",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--bf213-ehouse-smoke-opens-Nhập-kho\\trace.zip",
+            "content_type": "application/zip"
+          }
+        ]
+      },
+      {
+        "title": "opens Phiếu nhập",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 21692,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu nhập hệ thống",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16604,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhập kho VPP",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16717,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hàng VPP đã nhập",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16340,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu in",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16197,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chuyển kho",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 14967,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu chuyển",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15564,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu tạo",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 17091,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu chờ duyệt",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16001,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu từ chối",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15940,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu đã rời",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16345,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu chờ xác nhận",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16855,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu đã nhận",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "failed",
+        "duration_ms": 21494,
+        "error": "Error: Tab should be available: Chuyển kho > Phiếu đã nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Tab should be available: Chuyển kho > Phiếu đã nhận getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ })\u001b[22m\n",
+        "stack": "Error: Tab should be available: Chuyển kho > Phiếu đã nhận\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Tab should be available: Chuyển kho > Phiếu đã nhận getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('tab').filter({ hasText: /^\\s*Phiếu đã nhận\\s*$/ })\u001b[22m\n\n    at openScreen (F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\shared\\helpers.ts:45:75)\n    at F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\smoke\\06-warehouse.spec.ts:10:7",
+        "artifacts": [
+          {
+            "name": "screenshot",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--277bd-e-smoke-opens-Phiếu-đã-nhận\\test-failed-1.png",
+            "content_type": "image/png"
+          },
+          {
+            "name": "error-context",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--277bd-e-smoke-opens-Phiếu-đã-nhận\\error-context.md",
+            "content_type": "text/markdown"
+          },
+          {
+            "name": "trace",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-06-warehouse--277bd-e-smoke-opens-Phiếu-đã-nhận\\trace.zip",
+            "content_type": "application/zip"
+          }
+        ]
+      },
+      {
+        "title": "opens Hàng hoá",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15684,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi nhánh bán",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16219,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tồn kho bán",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15822,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tồn ngày",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 17904,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất trả NCC",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15629,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thẻ kho",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 17142,
+        "artifacts": []
+      },
+      {
+        "title": "opens Mã số đăng ký",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16169,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chuyển kho CTY",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16136,
+        "artifacts": []
+      },
+      {
+        "title": "opens Giá GPP",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15294,
+        "artifacts": []
+      },
+      {
+        "title": "opens Điều chỉnh tồn kho",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15437,
+        "artifacts": []
+      },
+      {
+        "title": "opens Giá nhập BQGQ",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15426,
+        "artifacts": []
+      },
+      {
+        "title": "opens Kiểm kê",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15589,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tồn kho vật tư",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15437,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hàng hoá VT",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16064,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất thanh lý",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 16442,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhập kho CV Pharma",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15478,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất bán hệ thống",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15163,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất bán đối tác",
+        "module": "Warehouse",
+        "spec_file": "med315/smoke/06-warehouse.spec.ts",
+        "status": "passed",
+        "duration_ms": 15655,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xét nghiệm",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 15313,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tròng kính",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 15600,
+        "artifacts": []
+      },
+      {
+        "title": "opens Siêu âm",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 16772,
+        "artifacts": []
+      },
+      {
+        "title": "opens Monitor",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 15905,
+        "artifacts": []
+      },
+      {
+        "title": "opens VLTL",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 16924,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nội soi",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 28070,
+        "artifacts": []
+      },
+      {
+        "title": "opens Điện tim",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 15989,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thủ thuật",
+        "module": "Clinical Services",
+        "spec_file": "med315/smoke/07-clinical-services.spec.ts",
+        "status": "passed",
+        "duration_ms": 15772,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bán toa",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 16891,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu thu",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 17069,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hàng hoá",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 17664,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bán lẻ",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 16908,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất Vắc xin",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 16785,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bán nội bộ",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 16497,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhập trả",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 15707,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bảng giá",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 16181,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thuốc không lấy",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 17087,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói Vaccine",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 17663,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thuốc hết hạn",
+        "module": "Pharmacy",
+        "spec_file": "med315/smoke/08-pharmacy.spec.ts",
+        "status": "passed",
+        "duration_ms": 17939,
+        "artifacts": []
+      },
+      {
+        "title": "opens Theo dõi sau tiêm",
+        "module": "Vaccine",
+        "spec_file": "med315/smoke/09-vaccine.spec.ts",
+        "status": "passed",
+        "duration_ms": 16020,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cảnh báo",
+        "module": "Vaccine",
+        "spec_file": "med315/smoke/09-vaccine.spec.ts",
+        "status": "failed",
+        "duration_ms": 21230,
+        "error": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://phongkham-stag.315healthcare.com/login\nCall log:\n\u001b[2m  - navigating to \"https://phongkham-stag.315healthcare.com/login\", waiting until \"load\"\u001b[22m\n",
+        "stack": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://phongkham-stag.315healthcare.com/login\nCall log:\n\u001b[2m  - navigating to \"https://phongkham-stag.315healthcare.com/login\", waiting until \"load\"\u001b[22m\n\n    at loginMed315 (F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\shared\\auth.ts:36:14)\n    at F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\smoke\\09-vaccine.spec.ts:9:7",
+        "artifacts": [
+          {
+            "name": "screenshot",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-09-vaccine-MED315-Vaccine-smoke-opens-Cảnh-báo\\test-failed-1.png",
+            "content_type": "image/png"
+          },
+          {
+            "name": "error-context",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-09-vaccine-MED315-Vaccine-smoke-opens-Cảnh-báo\\error-context.md",
+            "content_type": "text/markdown"
+          },
+          {
+            "name": "trace",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-09-vaccine-MED315-Vaccine-smoke-opens-Cảnh-báo\\trace.zip",
+            "content_type": "application/zip"
+          }
+        ]
+      },
+      {
+        "title": "opens Mũi tiêm",
+        "module": "Vaccine",
+        "spec_file": "med315/smoke/09-vaccine.spec.ts",
+        "status": "passed",
+        "duration_ms": 17241,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khoảng cách",
+        "module": "Vaccine",
+        "spec_file": "med315/smoke/09-vaccine.spec.ts",
+        "status": "passed",
+        "duration_ms": 16899,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bệnh nhân",
+        "module": "Lookup",
+        "spec_file": "med315/smoke/10-lookup.spec.ts",
+        "status": "passed",
+        "duration_ms": 16202,
+        "artifacts": []
+      },
+      {
+        "title": "opens Sổ khám bệnh",
+        "module": "Lookup",
+        "spec_file": "med315/smoke/10-lookup.spec.ts",
+        "status": "passed",
+        "duration_ms": 16698,
+        "artifacts": []
+      },
+      {
+        "title": "opens Sổ khám thai",
+        "module": "Lookup",
+        "spec_file": "med315/smoke/10-lookup.spec.ts",
+        "status": "passed",
+        "duration_ms": 16102,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lịch sử kê đơn",
+        "module": "Lookup",
+        "spec_file": "med315/smoke/10-lookup.spec.ts",
+        "status": "passed",
+        "duration_ms": 17571,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thông tin",
+        "module": "Lookup",
+        "spec_file": "med315/smoke/10-lookup.spec.ts",
+        "status": "passed",
+        "duration_ms": 15974,
+        "artifacts": []
+      },
+      {
+        "title": "opens Doanh thu",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 18348,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi tiết",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16889,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi tiết tháng",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16834,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi tiết tài chính",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17438,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lợi nhuận",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15927,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16324,
+        "artifacts": []
+      },
+      {
+        "title": "opens Vaccine",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16102,
+        "artifacts": []
+      },
+      {
+        "title": "opens Vật tư tiêu hao",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15429,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu thu",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15988,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lượt khám",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16276,
+        "artifacts": []
+      },
+      {
+        "title": "opens Theo dõi ca khám",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16182,
+        "artifacts": []
+      },
+      {
+        "title": "opens Loại khám",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17353,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xét nghiệm",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15741,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo dịch vụ",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15861,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nhóm dịch vụ",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17025,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi tiết dịch vụ",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16597,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thống kê",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15455,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo TTV",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15647,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tròng/Gọng kính",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15904,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất nhà thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16911,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xuất vắc xin",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16605,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hoa hồng thủ thuật",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16142,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tỷ lệ toa thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17009,
+        "artifacts": []
+      },
+      {
+        "title": "opens Doanh thu thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17621,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo tiêm chủng",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16455,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phiếu xuất",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 17117,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo hàng hoá",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16978,
+        "artifacts": []
+      },
+      {
+        "title": "opens Vaccine gói",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16702,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo sản khoa",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16893,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lượt tiêm chủng",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16362,
+        "artifacts": []
+      },
+      {
+        "title": "opens Siêu âm tim thai",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16764,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo voucher",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16100,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo Thu",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15066,
+        "artifacts": []
+      },
+      {
+        "title": "opens Số ca siêu âm",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15961,
+        "artifacts": []
+      },
+      {
+        "title": "opens Số ca bệnh",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15864,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hiệu Quả Marketing – Voucher",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15932,
+        "artifacts": []
+      },
+      {
+        "title": "opens Thống kê lượt khám",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15994,
+        "artifacts": []
+      },
+      {
+        "title": "opens Biến động doanh thu",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15904,
+        "artifacts": []
+      },
+      {
+        "title": "opens Doanh thu trung bình",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "failed",
+        "duration_ms": 21200,
+        "error": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://phongkham-stag.315healthcare.com/login\nCall log:\n\u001b[2m  - navigating to \"https://phongkham-stag.315healthcare.com/login\", waiting until \"load\"\u001b[22m\n",
+        "stack": "Error: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://phongkham-stag.315healthcare.com/login\nCall log:\n\u001b[2m  - navigating to \"https://phongkham-stag.315healthcare.com/login\", waiting until \"load\"\u001b[22m\n\n    at loginMed315 (F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\shared\\auth.ts:36:14)\n    at F:\\ai-test-system\\med315-web-tests\\tests\\ui_smoke\\med315\\smoke\\11-reports.spec.ts:9:7",
+        "artifacts": [
+          {
+            "name": "screenshot",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-11-reports-ME-cb264--opens-Doanh-thu-trung-bình\\test-failed-1.png",
+            "content_type": "image/png"
+          },
+          {
+            "name": "error-context",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-11-reports-ME-cb264--opens-Doanh-thu-trung-bình\\error-context.md",
+            "content_type": "text/markdown"
+          },
+          {
+            "name": "trace",
+            "path": "F:\\ai-test-system\\med315-web-tests\\artifacts\\test-results\\ui-smoke\\test-output\\med315-smoke-11-reports-ME-cb264--opens-Doanh-thu-trung-bình\\trace.zip",
+            "content_type": "application/zip"
+          }
+        ]
+      },
+      {
+        "title": "opens Báo cáo toa thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15914,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo cảnh báo thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 16053,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo thuốc bán",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15701,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo xuất nhập tồn",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15306,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo phản ứng sau tiêm",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15995,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đối soát chất lượng ghi âm",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15468,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo ghi âm",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15888,
+        "artifacts": []
+      },
+      {
+        "title": "opens Ca khám BS",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15444,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cảnh báo thuốc",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "passed",
+        "duration_ms": 15919,
+        "artifacts": []
+      },
+      {
+        "title": "exports Excel from revenue report when available",
+        "module": "Reports",
+        "spec_file": "med315/smoke/11-reports.spec.ts",
+        "status": "skipped",
+        "duration_ms": 16460,
+        "artifacts": []
+      },
+      {
+        "title": "opens Công ty",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15693,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi nhánh",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15733,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đối tác",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15873,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xét nghiệm",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15740,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chẩn đoán hình ảnh",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16381,
+        "artifacts": []
+      },
+      {
+        "title": "opens Dịch vụ",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16024,
+        "artifacts": []
+      },
+      {
+        "title": "opens Biểu mẫu",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16204,
+        "artifacts": []
+      },
+      {
+        "title": "opens Phòng khám",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16162,
+        "artifacts": []
+      },
+      {
+        "title": "opens Kho",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16923,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hoa hồng",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16923,
+        "artifacts": []
+      },
+      {
+        "title": "opens Đơn vị tính",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15869,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bộ phận",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15951,
+        "artifacts": []
+      },
+      {
+        "title": "opens Địa chỉ",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15573,
+        "artifacts": []
+      },
+      {
+        "title": "opens Loại hàng hoá",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 17293,
+        "artifacts": []
+      },
+      {
+        "title": "opens ICD10",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16012,
+        "artifacts": []
+      },
+      {
+        "title": "opens Định mức tiêu hao",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16135,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lời Dặn",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15976,
+        "artifacts": []
+      },
+      {
+        "title": "opens Ngày nghỉ",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15905,
+        "artifacts": []
+      },
+      {
+        "title": "opens Lịch sử giá dịch vụ",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16566,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói Vaccine",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16061,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khu vực",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 15432,
+        "artifacts": []
+      },
+      {
+        "title": "opens Nguồn khách",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16672,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tính chất",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16090,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói XN",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16162,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hàng quà tặng",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16956,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói dịch vụ",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 16873,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khách hàng",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 17170,
+        "artifacts": []
+      },
+      {
+        "title": "opens Vaccine Ngoài",
+        "module": "Master Data",
+        "spec_file": "med315/smoke/12-master-data.spec.ts",
+        "status": "passed",
+        "duration_ms": 17327,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gửi SMS",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16269,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo SMS",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 15992,
+        "artifacts": []
+      },
+      {
+        "title": "opens SMS tự động",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16401,
+        "artifacts": []
+      },
+      {
+        "title": "opens Danh sách SMS",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16778,
+        "artifacts": []
+      },
+      {
+        "title": "opens ZNS",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16048,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tin mẫu sms",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 15506,
+        "artifacts": []
+      },
+      {
+        "title": "opens Báo cáo Zns",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16010,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gửi ZNS",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16049,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tin mẫu zalo",
+        "module": "SMS / ZNS",
+        "spec_file": "med315/smoke/13-sms-zns.spec.ts",
+        "status": "passed",
+        "duration_ms": 16301,
+        "artifacts": []
+      },
+      {
+        "title": "opens Công ty",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 15781,
+        "artifacts": []
+      },
+      {
+        "title": "opens Khách khám đoàn",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16332,
+        "artifacts": []
+      },
+      {
+        "title": "opens Chi tiết liên hệ",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16458,
+        "artifacts": []
+      },
+      {
+        "title": "opens Bệnh nhân",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16724,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói khám",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16379,
+        "artifacts": []
+      },
+      {
+        "title": "opens Gói khám khách hàng",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 15779,
+        "artifacts": []
+      },
+      {
+        "title": "opens Công cụ",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16608,
+        "artifacts": []
+      },
+      {
+        "title": "opens Cập nhật Tồn",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16421,
+        "artifacts": []
+      },
+      {
+        "title": "opens Download",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16345,
+        "artifacts": []
+      },
+      {
+        "title": "opens Màn hình gọi bệnh",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16372,
+        "artifacts": []
+      },
+      {
+        "title": "opens Hướng dẫn",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16914,
+        "artifacts": []
+      },
+      {
+        "title": "opens Ca làm việc",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16259,
+        "artifacts": []
+      },
+      {
+        "title": "opens Theo dõi sản phụ",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16145,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xếp lịch theo NV",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 16480,
+        "artifacts": []
+      },
+      {
+        "title": "opens Xếp lịch theo ca",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 22089,
+        "artifacts": []
+      },
+      {
+        "title": "opens Tạo sự cố",
+        "module": "Other",
+        "spec_file": "med315/smoke/14-other.spec.ts",
+        "status": "passed",
+        "duration_ms": 17179,
+        "artifacts": []
+      }
+    ],
+    "source": "playwright-json"
+  }
 }
