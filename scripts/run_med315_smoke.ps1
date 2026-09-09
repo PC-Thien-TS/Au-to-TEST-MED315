@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
   [ValidateSet('QA', 'STAGING', 'PRODUCTION')]
   [string]$Environment = 'STAGING',
@@ -45,7 +45,7 @@ $safeSmokeSpecs = @(
   'med315/smoke/14-other.spec.ts'
 )
 
-Write-Host "Running MED315 smoke on $Environment: $($environmentUrls[$Environment])"
+Write-Host "Running MED315 smoke on ${Environment}: $($environmentUrls[$Environment])"
 
 Push-Location $uiSmoke
 try {
@@ -64,3 +64,4 @@ finally {
   $env:MED315_BASE_URL = $previousBaseUrl
   if ((Get-Location).Path -eq (Resolve-Path $uiSmoke).Path) { Pop-Location }
 }
+
