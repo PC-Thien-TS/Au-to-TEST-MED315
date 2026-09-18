@@ -48,6 +48,8 @@ Expected outcomes:
 
 ### Runner module selection
 
+Status: implemented by AUTO-004 with single-module selection, workers, retries, headed mode, and the existing result pipeline.
+
 Extend the PowerShell runner so users can run selected modules without calling Playwright directly.
 
 Expected outcomes:

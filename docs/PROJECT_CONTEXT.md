@@ -159,7 +159,7 @@ Video:        disabled
 Viewport:     explicitly set to 1440x900 during login
 ```
 
-The CLI can override workers, for example `--workers=4`, but the PowerShell runner has no `-Workers` parameter.
+The PowerShell runner can override workers and retries and can request Playwright headed mode. If omitted, the runner preserves the config defaults of one worker, zero retries, and headless execution.
 
 ## PowerShell Runner
 
@@ -175,17 +175,13 @@ It currently:
 - Validates required credentials before installing Chromium or starting Playwright.
 - Sets a common artifact output directory.
 - Installs Playwright Chromium before each run.
-- Runs all 14 smoke spec files.
+- Runs all 14 smoke spec files by default or one selected friendly module name.
+- Accepts validated worker and retry counts and an optional headed mode.
 - Converts the Playwright JSON report into dashboard JSON.
 - Returns the Playwright process exit code.
 - Restores the previous base URL and artifact-directory environment variables.
 
-It does not currently:
-
-- Accept a worker count.
-- Select modules or tags.
-- Support retry configuration.
-- Enforce read-only network behavior.
+Module selection, worker overrides, retries, and headed mode still use the same JSON/JUnit and dashboard conversion pipeline. The runner does not currently support selecting multiple modules, tags, or shards.
 
 Running Playwright directly bypasses the runner's Production confirmation and does not update the dashboard JSON automatically.
 
@@ -285,10 +281,11 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 - Playwright code generation helper for reception flows.
 - Chrome local-network permission helper.
 - CLI worker override for parallel execution.
+- Runner module selection with friendly names, configurable workers/retries, and optional headed mode.
 
 ## Capabilities Not Yet Implemented
 
-- Runner-level module selection, tags, workers, retries, or shard selection.
+- Runner-level multi-module selection, tags, or shard selection.
 - Functional form validation.
 - Create, update, delete, and state-transition tests in safe environments.
 - End-to-end business workflows across modules.
@@ -305,7 +302,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 ## Technical Debt and Known Issues
 
 1. Every case still opens the MED315 root page and verifies authentication, although it no longer repeats the full UI login flow.
-2. The default is one worker; parallelism is available only through direct CLI override.
+2. The safe runner default remains one worker; QC must choose higher parallelism explicitly.
 3. Large spec files, especially Reports, cannot fully benefit from file-level parallelism without restructuring or explicit parallel mode.
 4. Local `.env` loading relies on Node's built-in `process.loadEnvFile()` and therefore requires a Node version that provides that API; the current local runtime is Node 24.
 5. Production read-only enforcement depends on a reviewed exact allowlist; newly introduced legitimate non-GET read operations will fail until reviewed.
@@ -324,7 +321,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 ## Current Operating Guidance
 
 - Use the PowerShell runner for normal environment runs and dashboard generation.
-- Use direct Playwright commands only when module selection, last-failed reruns, or worker overrides are required.
+- Use the PowerShell runner for single-module and worker/retry overrides; use direct Playwright commands only for unsupported tooling such as last-failed reruns.
 - Do not run the complete 206-case suite unless a task or release check explicitly requires it.
 - Keep Production execution read-only and avoid mutation tests entirely.
 - Do not store credentials in tracked files; provide them through environment variables.

@@ -87,12 +87,27 @@ http://localhost:3000
 .\scripts\run_med315_smoke.ps1 -Environment QA
 ```
 
+## Chọn module và tốc độ chạy
+
+Runner mặc định chạy tất cả module với 1 worker, 0 retry và headless. QC có thể chọn module bằng tên mà không cần nhớ tên spec:
+
+```powershell
+.\scripts\run_med315_smoke.ps1 -Environment STAGING -Module Warehouse
+.\scripts\run_med315_smoke.ps1 -Environment STAGING -Module Reception -Workers 4
+.\scripts\run_med315_smoke.ps1 -Environment QA -Module Reports -Workers 2 -Retries 1
+.\scripts\run_med315_smoke.ps1 -Environment STAGING -Module Clinic -Headed
+```
+
+Module hỗ trợ: `All`, `Login`, `System`, `Reception`, `Cashier`, `Clinic`, `Warehouse`, `ClinicalServices`, `Pharmacy`, `Vaccine`, `Lookup`, `Reports`, `MasterData`, `SmsZns`, `Other`.
+
+`Workers` phải từ 1 trở lên. `Retries` phải từ 0 trở lên. Kết quả JSON/JUnit, artifact và dashboard vẫn được cập nhật cho lần chạy module.
+
 ## Production
 
 Chỉ chạy sau release và khi có yêu cầu rõ:
 
 ```powershell
-.\scripts\run_med315_smoke.ps1 -Environment PRODUCTION -AllowProduction
+.\scripts\run_med315_smoke.ps1 -Environment PRODUCTION -AllowProduction -Module Login
 ```
 
 ## Record luồng tiếp nhận trên Staging
