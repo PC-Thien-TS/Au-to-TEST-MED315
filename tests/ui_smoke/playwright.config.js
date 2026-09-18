@@ -1,12 +1,35 @@
 const path = require("path");
+const crypto = require("crypto");
+const fs = require("fs");
 const { defineConfig } = require("@playwright/test");
+
+const localEnvFile = path.resolve(__dirname, ".env");
+if (fs.existsSync(localEnvFile)) {
+  process.loadEnvFile(localEnvFile);
+}
 
 const artifactDir =
   process.env.UI_SMOKE_ARTIFACT_DIR ||
   path.resolve(__dirname, "..", "..", "artifacts", "test-results", "ui-smoke");
+const baseUrl =
+  process.env.MED315_BASE_URL ||
+  process.env.BASE_URL ||
+  "https://phongkham-stag.315healthcare.com";
+const username =
+  process.env.MED315_USERNAME ||
+  process.env.MED315_USER ||
+  process.env.API_USER ||
+  "missing-user";
+const company = process.env.MED315_COMPANY || "Công ty Cổ phần Y tế Chấn Văn";
+const branch = process.env.MED315_BRANCH || "Lý Thường Kiệt - Nhi Full";
+const stateIdentity = [new URL(baseUrl).origin, username, company, branch].join("|");
+const stateHash = crypto.createHash("sha256").update(stateIdentity).digest("hex").slice(0, 12);
+const stateHost = new URL(baseUrl).hostname.replace(/[^a-z0-9.-]/gi, "-").toLowerCase();
+const authStatePath = path.resolve(__dirname, ".auth", `${stateHost}-${stateHash}.json`);
 
 module.exports = defineConfig({
   testDir: __dirname,
+  globalSetup: path.resolve(__dirname, "med315", "global-setup.ts"),
   timeout: 60_000,
   retries: 0,
   workers: 1,
@@ -16,7 +39,8 @@ module.exports = defineConfig({
     ["junit", { outputFile: path.join(artifactDir, "playwright-junit.xml") }]
   ],
   use: {
-    baseURL: process.env.BASE_URL,
+    baseURL: baseUrl,
+    storageState: authStatePath,
     headless: true,
     channel: process.env.MED315_USE_CHROME === "1" ? "chrome" : undefined,
     viewport: null,

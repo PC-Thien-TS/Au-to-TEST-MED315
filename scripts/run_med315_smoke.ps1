@@ -11,6 +11,8 @@ $uiSmoke = Join-Path $PSScriptRoot '..\tests\ui_smoke'
 $reportDir = Join-Path $PSScriptRoot '..\artifacts\test-results\ui-smoke'
 $report = Join-Path $reportDir 'playwright-report.json'
 $dashboardResult = Join-Path $PSScriptRoot '..\dashboard\public\med315-smoke-latest.json'
+$localEnvFile = Join-Path $uiSmoke '.env'
+$credentialCheck = Join-Path $PSScriptRoot 'check_med315_credentials.mjs'
 
 $environmentUrls = @{
   QA = 'https://devmeta.315healthcare.com'
@@ -47,8 +49,15 @@ $safeSmokeSpecs = @(
 
 Write-Host "Running MED315 smoke on ${Environment}: $($environmentUrls[$Environment])"
 
-Push-Location $uiSmoke
+$pushedLocation = $false
 try {
+  node $credentialCheck $localEnvFile
+  if ($LASTEXITCODE -ne 0) {
+    throw 'MED315 credential pre-check failed. Chromium and the test suite were not started.'
+  }
+
+  Push-Location $uiSmoke
+  $pushedLocation = $true
   npx playwright install chromium
   npm run smoke -- @safeSmokeSpecs
   $testExit = $LASTEXITCODE
@@ -63,6 +72,6 @@ try {
 finally {
   $env:UI_SMOKE_ARTIFACT_DIR = $previousArtifactDir
   $env:MED315_BASE_URL = $previousBaseUrl
-  if ((Get-Location).Path -eq (Resolve-Path $uiSmoke).Path) { Pop-Location }
+  if ($pushedLocation) { Pop-Location }
 }
 

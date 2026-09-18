@@ -32,6 +32,26 @@ cd F:\ai-test-system\med315-web-tests\dashboard
 npm install
 ```
 
+## Credential local
+
+Ưu tiên cấu hình credential trong biến môi trường của PowerShell như các ví dụ bên dưới. Hoặc copy `tests/ui_smoke/.env.example` thành `tests/ui_smoke/.env` và điền giá trị local. File `.env` được Git ignore và không được commit.
+
+Các biến bắt buộc:
+
+- `MED315_USERNAME`
+- `MED315_PASSWORD`
+
+Các biến tùy chọn có giá trị mặc định trong `.env.example`:
+
+- `MED315_COMPANY`
+- `MED315_BRANCH`
+- `MED315_BASE_URL`
+
+Aliases cũ `MED315_USER` / `API_USER` và `MED315_PASS` / `API_PASS` vẫn được hỗ trợ. Biến môi trường đã có trong process được ưu tiên hơn giá trị trong `.env`.
+
+Runner kiểm tra credential trước khi cài Chromium hoặc khởi động Playwright.
+Khi dùng runner, tham số `-Environment` quyết định URL và được ưu tiên hơn `MED315_BASE_URL` trong `.env`. Khi chạy `npx playwright test` trực tiếp, `MED315_BASE_URL` trong process hoặc `.env` được sử dụng.
+
 ## Chạy smoke trên Staging
 
 ```powershell

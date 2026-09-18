@@ -10,3 +10,7 @@ playwright-report/
 .env
 .env.*
 !.env.example
+tests/ui_smoke/.env
+
+# Playwright authentication state contains session cookies/tokens
+tests/ui_smoke/.auth/

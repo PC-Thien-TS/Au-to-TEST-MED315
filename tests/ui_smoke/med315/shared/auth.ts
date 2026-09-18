@@ -14,6 +14,23 @@ export const med315Config = {
   branch: environment('MED315_BRANCH') || 'Lý Thường Kiệt - Nhi Full'
 };
 
+export function validateMed315Credentials(): { username: string; password: string } {
+  const missing: string[] = [];
+  if (!med315Config.username?.trim()) {
+    missing.push('MED315_USERNAME (aliases: MED315_USER, API_USER)');
+  }
+  if (!med315Config.password?.trim()) {
+    missing.push('MED315_PASSWORD (aliases: MED315_PASS, API_PASS)');
+  }
+  if (missing.length > 0) {
+    throw new Error(`Missing required MED315 credential variables: ${missing.join(', ')}`);
+  }
+  return {
+    username: med315Config.username as string,
+    password: med315Config.password as string
+  };
+}
+
 export async function grantMed315Permissions(page: Page): Promise<void> {
   await page.context().grantPermissions(
     ['local-network-access'],
@@ -21,27 +38,34 @@ export async function grantMed315Permissions(page: Page): Promise<void> {
   );
 }
 
-export async function loginMed315(page: Page): Promise<void> {
-  if (!med315Config.password) {
-    throw new Error('MED315_PASSWORD is required for MED315 smoke tests.');
-  }
-  if (!med315Config.username) {
-    throw new Error('MED315_USERNAME is required for MED315 smoke tests.');
-  }
+export async function assertMed315Authenticated(page: Page): Promise<void> {
+  await expect(page).not.toHaveURL(/\/login/i);
+  await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeHidden();
+  await expect(page.getByRole('menuitem', { name: 'Hệ thống', exact: true })).toBeVisible({ timeout: 20_000 });
+}
 
-  // The application hides its desktop layout below the lg breakpoint.
-  // Maximizing a headless browser does not guarantee a desktop viewport.
+export async function authenticateMed315(page: Page): Promise<void> {
+  const credentials = validateMed315Credentials();
+
   await page.setViewportSize({ width: 1440, height: 900 });
   await grantMed315Permissions(page);
   await page.goto(`${med315Config.baseUrl}/login`);
-  await page.getByRole('textbox', { name: 'Tên tài khoản' }).fill(med315Config.username);
-  await page.getByRole('textbox', { name: 'Mật khẩu' }).fill(med315Config.password);
+  await page.getByRole('textbox', { name: 'Tên tài khoản' }).fill(credentials.username);
+  await page.getByRole('textbox', { name: 'Mật khẩu' }).fill(credentials.password);
   await page.getByRole('combobox', { name: 'Chọn công ty' }).click();
   await page.getByRole('option', { name: med315Config.company }).click();
   await page.getByRole('combobox', { name: 'Chọn phòng khám' }).click();
   await page.getByRole('option', { name: med315Config.branch }).click();
   await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await expect(page).not.toHaveURL(/\/login/i);
-  await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeHidden();
-  await expect(page.getByRole('menuitem', { name: 'Hệ thống', exact: true })).toBeVisible({ timeout: 20_000 });
+  await assertMed315Authenticated(page);
+}
+
+export async function loginMed315(page: Page): Promise<void> {
+  // Each test context starts with the environment-specific storageState created
+  // by global setup. Keep this helper name so all existing smoke cases retain
+  // their current structure while avoiding a repeated full UI login.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await grantMed315Permissions(page);
+  await page.goto(med315Config.baseUrl);
+  await assertMed315Authenticated(page);
 }
