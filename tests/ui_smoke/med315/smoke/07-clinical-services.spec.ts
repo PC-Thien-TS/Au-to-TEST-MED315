@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../shared/test';
 import { loginMed315 } from '../shared/auth';
 import { openScreen } from '../shared/helpers';
 import { clinicalScreens } from '../shared/smoke-data';

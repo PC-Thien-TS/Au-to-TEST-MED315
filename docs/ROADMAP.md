@@ -33,6 +33,8 @@ Expected outcomes:
 
 ### Production read-only enforcement
 
+Status: implemented by AUTO-003 with independent runner approval and Playwright context-level enforcement; Production runtime execution was intentionally not performed.
+
 Move Production safety from convention into enforceable test infrastructure.
 
 Expected outcomes:

@@ -41,6 +41,7 @@ module.exports = defineConfig({
   use: {
     baseURL: baseUrl,
     storageState: authStatePath,
+    serviceWorkers: "block",
     headless: true,
     channel: process.env.MED315_USE_CHROME === "1" ? "chrome" : undefined,
     viewport: null,

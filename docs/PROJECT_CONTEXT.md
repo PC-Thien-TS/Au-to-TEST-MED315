@@ -247,22 +247,23 @@ Then open `http://localhost:3000`.
 
 ## Production Safety
 
-Current safeguards:
+Production now has two independent safeguards:
 
-- The PowerShell runner blocks Production unless `-AllowProduction` is supplied.
-- Existing smoke cases primarily navigate and inspect screens.
-- There are no intentional create, update, or delete business-data flows.
+- **Runner approval guard:** the PowerShell runner blocks Production unless `-AllowProduction` is supplied.
+- **Playwright network guard:** every global-setup and test browser context detects Production from the exact effective hostname `phongkham.315healthcare.com` and enforces a centralized read-only policy. This also applies to direct `npx playwright test` execution.
 
-Current gaps:
+The network guard:
 
-- Direct Playwright execution can bypass the runner guard.
-- There is no network interceptor blocking `POST`, `PUT`, `PATCH`, or `DELETE` on Production.
-- Tests are not tagged as read-only or mutation.
-- There is no endpoint allowlist for login and other required requests.
-- The repository does not verify that the configured Production account is read-only.
-- Report search/export interactions may use POST depending on backend implementation.
+- Allows `GET`, `HEAD`, and `OPTIONS`.
+- Allows a centralized exact endpoint/method list for reviewed session, audit, warning-query, and permission-check operations.
+- Aborts unknown `POST`, `PUT`, `PATCH`, and `DELETE` requests before they reach the server.
+- Fails the test with `Production read-only guard blocked request`, method, and pathname.
+- Never includes query strings, request bodies, headers, cookies, tokens, or credentials in its error.
+- Does not install routes or change request behavior for QA and Staging.
 
-Do not treat the current suite as technically guaranteed read-only until enforcement is implemented.
+The current allowlist was based on observed Staging login, navigation, revenue-report query, and Excel-export traffic. Any new legitimate non-GET read-only endpoint must be reviewed and added explicitly. A blocked automatic Production request is a safety failure and must not be bypassed casually.
+
+The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` after a fresh login. This is not allowlisted because it appears to update business data. A fresh Production login that triggers it will fail safe even if the authentication request itself succeeds.
 
 ## Existing Capabilities
 
@@ -277,6 +278,7 @@ Do not treat the current suite as technically guaranteed read-only until enforce
 - Detection of common fatal UI error messages.
 - Optional report Excel download verification.
 - QA, Staging, and guarded Production runner targets.
+- Centralized Production read-only network enforcement for runner and direct Playwright execution.
 - JSON and JUnit reporting.
 - Failure screenshots and traces.
 - Local summary dashboard.
@@ -287,7 +289,6 @@ Do not treat the current suite as technically guaranteed read-only until enforce
 ## Capabilities Not Yet Implemented
 
 - Runner-level module selection, tags, workers, retries, or shard selection.
-- Enforced read-only Production mode.
 - Functional form validation.
 - Create, update, delete, and state-transition tests in safe environments.
 - End-to-end business workflows across modules.
@@ -307,8 +308,8 @@ Do not treat the current suite as technically guaranteed read-only until enforce
 2. The default is one worker; parallelism is available only through direct CLI override.
 3. Large spec files, especially Reports, cannot fully benefit from file-level parallelism without restructuring or explicit parallel mode.
 4. Local `.env` loading relies on Node's built-in `process.loadEnvFile()` and therefore requires a Node version that provides that API; the current local runtime is Node 24.
-5. Production protection exists only in the wrapper script and can be bypassed.
-6. Read-only behavior is based on convention rather than enforced request controls.
+5. Production read-only enforcement depends on a reviewed exact allowlist; newly introduced legitimate non-GET read operations will fail until reviewed.
+6. A fresh Production login currently appears to trigger a business-data update request, which the guard intentionally blocks and reports.
 7. The smoke assertions are shallow and do not verify business correctness or API responses.
 8. There are no test tags or formal smoke/regression/functional suite boundaries.
 9. Timeout, failure, and skipped statuses are not modeled accurately in the dashboard conversion.

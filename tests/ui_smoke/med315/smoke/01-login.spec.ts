@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../shared/test';
 import { loginMed315 } from '../shared/auth';
 
 test('MED315 login opens and authenticates', async ({ page }) => {

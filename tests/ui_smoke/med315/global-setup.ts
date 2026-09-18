@@ -7,6 +7,10 @@ import {
   med315Config,
   validateMed315Credentials
 } from './shared/auth';
+import {
+  installProductionReadOnlyGuard,
+  isProductionReadOnlyGuardError
+} from './shared/production-readonly';
 
 async function fileExists(filePath: string): Promise<boolean> {
   return access(filePath).then(() => true).catch(() => false);
@@ -38,29 +42,42 @@ async function globalSetup(config: FullConfig): Promise<void> {
   try {
     if (await fileExists(statePath)) {
       try {
-        const existingContext = await browser.newContext({ storageState: statePath });
+        const existingContext = await browser.newContext({
+          storageState: statePath,
+          serviceWorkers: 'block'
+        });
         try {
+          const guard = await installProductionReadOnlyGuard(existingContext, med315Config.baseUrl);
           const page = await existingContext.newPage();
           await loginMed315(page);
+          guard.assertNoBlockedRequests();
           return;
         } finally {
           await existingContext.close();
         }
-      } catch {
+      } catch (error) {
+        if (isProductionReadOnlyGuardError(error)) {
+          throw error;
+        }
         // Missing, malformed, or expired state is recreated below.
       }
     }
 
-    const context = await browser.newContext();
+    const context = await browser.newContext({ serviceWorkers: 'block' });
     try {
+      const guard = await installProductionReadOnlyGuard(context, med315Config.baseUrl);
       const page = await context.newPage();
       await authenticateMed315(page);
+      guard.assertNoBlockedRequests();
       await mkdir(path.dirname(statePath), { recursive: true });
       await context.storageState({ path: statePath });
     } finally {
       await context.close();
     }
   } catch (error) {
+    if (isProductionReadOnlyGuardError(error)) {
+      throw error;
+    }
     const reason = error instanceof Error ? error.message : String(error);
     throw new Error(
       `Unable to prepare MED315 authentication state for ${new URL(med315Config.baseUrl).origin}: ${reason}`
