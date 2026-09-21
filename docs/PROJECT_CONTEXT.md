@@ -204,18 +204,21 @@ artifacts/test-results/ui-smoke
 
 Artifacts are ignored by Git. Direct Playwright runs may overwrite the latest raw report. The dashboard is updated only when the conversion script runs.
 
+Each conversion writes an individual `dashboard/public/runs/<runId>.json` record, updates the backward-compatible `med315-smoke-latest.json`, and updates the compact `med315-smoke-history.json` index. History retains the 30 newest records and removes only older run JSON files; external screenshots and traces are not deleted.
+
 The report converter is `scripts/build_med315_dashboard_result.mjs`. It groups cases by module and writes:
 
 ```text
 dashboard/public/med315-smoke-latest.json
+dashboard/public/med315-smoke-history.json
+dashboard/public/runs/<runId>.json
 ```
 
 Known report limitations:
 
-- Only one latest dashboard result is stored.
 - Timeout is not represented as a distinct dashboard status.
-- `started_at` and `finished_at` are currently both assigned at conversion time instead of using actual run timing.
 - Artifact metadata is captured, but the dashboard does not provide usable screenshot or trace links.
+- Local history is intentionally limited to 30 runs and has no long-term archive or trend aggregation.
 
 ## Dashboard
 
@@ -230,7 +233,7 @@ It displays:
 - Module-level counts and status.
 - Failed test names, error messages, and stack details.
 
-It reads `public/med315-smoke-latest.json` directly with `cache: no-store`. It has no API, database, authentication, run history, trend chart, realtime updates, or filtering.
+It reads `public/med315-smoke-latest.json` and the generated history index with `cache: no-store`. Selecting a history row loads its individual run detail. It has no API, database, authentication, trend chart, realtime updates, or filtering.
 
 Run it with:
 
@@ -278,6 +281,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 - JSON and JUnit reporting.
 - Failure screenshots and traces.
 - Local summary dashboard.
+- Static dashboard run history with selectable details and 30-run retention.
 - Playwright code generation helper for reception flows.
 - Chrome local-network permission helper.
 - CLI worker override for parallel execution.
@@ -296,7 +300,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 - Visual regression, accessibility, performance, or security testing.
 - CI/CD execution.
 - Flaky-test classification and controlled retry policy.
-- Historical result storage and trend analysis.
+- Long-term historical storage and trend analysis beyond the 30-run local retention window.
 - Dashboard filters or direct artifact viewing.
 
 ## Technical Debt and Known Issues
@@ -309,9 +313,8 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 6. A fresh Production login currently appears to trigger a business-data update request, which the guard intentionally blocks and reports.
 7. The smoke assertions are shallow and do not verify business correctness or API responses.
 8. There are no test tags or formal smoke/regression/functional suite boundaries.
-9. Timeout, failure, and skipped statuses are not modeled accurately in the dashboard conversion.
-10. Dashboard timestamps do not represent the actual start and finish times.
-11. The dashboard stores only one latest result and can become stale after direct CLI runs.
+9. Timeout is folded into failed status rather than displayed separately.
+10. Runner executions update latest and history; direct Playwright CLI runs still leave dashboard data stale until conversion is invoked.
 12. Artifact paths are displayed as metadata but are not exposed as working dashboard links.
 13. There is no standardized test-data ownership or cleanup strategy.
 14. Retries are disabled and there is no distinction between product defects, environment failures, and flaky automation.

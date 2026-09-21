@@ -68,6 +68,8 @@ Sau khi chạy xong, dashboard result sẽ được cập nhật tại:
 dashboard/public/med315-smoke-latest.json
 ```
 
+Mỗi lần chạy cũng tạo một run record riêng dưới `dashboard/public/runs/` và cập nhật `dashboard/public/med315-smoke-history.json`. Dashboard giữ tối đa 30 run gần nhất; các file history này là runtime data và được Git ignore.
+
 ## Mở dashboard
 
 ```powershell
@@ -80,6 +82,8 @@ Mở:
 ```text
 http://localhost:3000
 ```
+
+Khu vực **Run History** hiển thị environment, module đã chọn, trạng thái, counts, duration và timestamp. Chọn một dòng để xem chi tiết run đó. Dòng đầu tiên được đánh dấu `Latest`.
 
 ## Chạy smoke trên QA
 

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle, Clock, FileText, XCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Med315SmokeResponse } from "@/lib/types";
+import type { Med315HistoryResponse, Med315SmokeResponse } from "@/lib/types";
 
 function formatDuration(durationMs?: number) {
   if (!durationMs) return "N/A";
@@ -14,21 +14,44 @@ function formatDuration(durationMs?: number) {
 
 export default function Med315DashboardPage() {
   const [data, setData] = useState<Med315SmokeResponse | null>(null);
+  const [history, setHistory] = useState<Med315HistoryResponse>({ available: false, retention: 30, runs: [] });
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/med315-smoke-latest.json", { cache: "no-store" })
+    Promise.all([
+      fetch("/med315-smoke-latest.json", { cache: "no-store" }),
+      fetch("/med315-smoke-history.json", { cache: "no-store" })
+    ])
+      .then(async ([latestResponse, historyResponse]) => {
+        if (!latestResponse.ok) throw new Error(`Cannot load med315-smoke-latest.json: ${latestResponse.status}`);
+        return {
+          latest: await latestResponse.json() as Med315SmokeResponse,
+          historyPayload: historyResponse.ok
+            ? await historyResponse.json() as Med315HistoryResponse
+            : { available: false, retention: 30, runs: [] }
+        };
+      })
+      .then(({ latest, historyPayload }) => {
+        setData(latest);
+        setHistory(historyPayload);
+      })
+      .catch((loadError) => setError(loadError instanceof Error ? loadError.message : String(loadError)))
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  function selectRun(detail: string) {
+    setIsLoading(true);
+    setError(null);
+    fetch(detail, { cache: "no-store" })
       .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Cannot load med315-smoke-latest.json: ${response.status}`);
-        }
+        if (!response.ok) throw new Error(`Cannot load run detail: ${response.status}`);
         return response.json();
       })
       .then((payload: Med315SmokeResponse) => setData(payload))
       .catch((loadError) => setError(loadError instanceof Error ? loadError.message : String(loadError)))
       .finally(() => setIsLoading(false));
-  }, []);
+  }
 
   if (isLoading) {
     return <div className="flex h-screen items-center justify-center">Loading MED315 result...</div>;
@@ -66,6 +89,41 @@ export default function Med315DashboardPage() {
         </Card>
       ) : (
         <>
+          <Card>
+            <CardHeader><CardTitle>Run History</CardTitle></CardHeader>
+            <CardContent>
+              {history.runs.length === 0 ? (
+                <p className="text-muted-foreground">History starts with the next smoke execution.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead className="border-b text-xs text-muted-foreground">
+                      <tr>
+                        <th className="p-2">Timestamp</th><th className="p-2">Environment</th>
+                        <th className="p-2">Module</th><th className="p-2">Status</th>
+                        <th className="p-2">Passed / Failed / Skipped / Total</th><th className="p-2">Duration</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {history.runs.map((run, index) => (
+                        <tr key={run.run_id} className="cursor-pointer border-b hover:bg-muted" onClick={() => selectRun(run.detail)}>
+                          <td className="p-2">
+                            {new Date(run.timestamp).toLocaleString()}
+                            {index === 0 && <span className="ml-2 rounded bg-blue-100 px-2 py-0.5 text-xs text-blue-700">Latest</span>}
+                          </td>
+                          <td className="p-2">{run.environment}</td><td className="p-2">{run.module}</td>
+                          <td className={run.status === "passed" ? "p-2 font-medium text-green-600" : "p-2 font-medium text-red-600"}>{run.status.toUpperCase()}</td>
+                          <td className="p-2">{run.passed} / {run.failed} / {run.skipped} / {run.total}</td>
+                          <td className="p-2">{formatDuration(run.duration_ms)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -74,6 +132,7 @@ export default function Med315DashboardPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">{result.environment}</div>
+                <div className="text-xs text-muted-foreground">{result.selected_module || "Legacy run"}</div>
               </CardContent>
             </Card>
             <Card>

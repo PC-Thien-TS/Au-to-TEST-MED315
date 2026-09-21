@@ -64,6 +64,8 @@ Expected outcomes:
 
 ### Test-run history
 
+Status: implemented by AUTO-005 using a generated static index plus individual run records with retention of 30 runs.
+
 - Preserve multiple test runs instead of overwriting one latest result.
 - Assign each run a stable ID.
 - Store environment, selected modules, Git revision, timing, and summary.

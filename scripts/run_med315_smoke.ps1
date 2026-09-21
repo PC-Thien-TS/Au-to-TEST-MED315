@@ -103,7 +103,7 @@ try {
   npm run smoke -- @playwrightArguments
   $testExit = $LASTEXITCODE
   if (Test-Path $report) {
-    node (Join-Path $PSScriptRoot 'build_med315_dashboard_result.mjs') $report $dashboardResult $Environment
+    node (Join-Path $PSScriptRoot 'build_med315_dashboard_result.mjs') $report $dashboardResult $Environment $Module
     Write-Host 'Dashboard result updated. Refresh the MED315 dashboard.'
   } else {
     Write-Warning "Playwright report was not produced: $report"
