@@ -28,16 +28,16 @@ test('Warehouse and Reports smoke entries use their Smart Runner specs', () => {
 });
 
 test('getTestById returns the requested definition', () => {
-  assert.equal(getTestById('med315.smoke.login')?.module, 'Login');
+  assert.equal(getTestById('SMOKE-LOGIN')?.module, 'Login');
   assert.equal(getTestById('missing'), undefined);
 });
 
 test('query results cannot mutate shared registry state', () => {
-  const entry = getTestById('med315.smoke.login');
+  const entry = getTestById('SMOKE-LOGIN');
   assert.equal(Object.isFrozen(entry), true);
   assert.equal(Object.isFrozen(entry.execution.runner.specFiles), true);
   assert.throws(() => { entry.name = 'changed'; }, TypeError);
-  assert.equal(getTestById('med315.smoke.login').name, 'MED315 Login smoke');
+  assert.equal(getTestById('SMOKE-LOGIN').name, 'MED315 Login smoke');
 });
 
 test('filters by module, suite and runnable criteria', () => {

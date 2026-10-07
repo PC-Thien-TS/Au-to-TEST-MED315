@@ -126,8 +126,9 @@ const commonSmokeParameters: Readonly<Record<string, TestParameter>> = {
 
 function smokeEntry(module: TestModule, specFiles: readonly string[]): TestDefinition {
   const displayName = module === 'All' ? 'All MED315 smoke modules' : `MED315 ${module} smoke`;
+  const registryId = module.replace(/([a-z])([A-Z])/g, '$1-$2').toUpperCase();
   return {
-    id: `med315.smoke.${module.toLowerCase()}`,
+    id: `SMOKE-${registryId}`,
     name: displayName,
     description: module === 'All'
       ? 'Runs all Smart Runner smoke modules.'
