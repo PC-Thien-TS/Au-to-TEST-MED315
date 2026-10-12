@@ -26,6 +26,16 @@ const stateIdentity = [new URL(baseUrl).origin, username, company, branch].join(
 const stateHash = crypto.createHash("sha256").update(stateIdentity).digest("hex").slice(0, 12);
 const stateHost = new URL(baseUrl).hostname.replace(/[^a-z0-9.-]/gi, "-").toLowerCase();
 const authStatePath = path.resolve(__dirname, ".auth", `${stateHost}-${stateHash}.json`);
+const reporters = [
+  ["list"],
+  ["json", { outputFile: path.join(artifactDir, "playwright-report.json") }],
+  ["junit", { outputFile: path.join(artifactDir, "playwright-junit.xml") }]
+];
+if (process.env.MED315_CONTROL_PROGRESS_FILE) {
+  reporters.push([path.resolve(__dirname, "reporters", "live-progress.cjs"), {
+    outputFile: process.env.MED315_CONTROL_PROGRESS_FILE
+  }]);
+}
 
 module.exports = defineConfig({
   testDir: __dirname,
@@ -33,11 +43,7 @@ module.exports = defineConfig({
   timeout: 60_000,
   retries: 0,
   workers: 1,
-  reporter: [
-    ["list"],
-    ["json", { outputFile: path.join(artifactDir, "playwright-report.json") }],
-    ["junit", { outputFile: path.join(artifactDir, "playwright-junit.xml") }]
-  ],
+  reporter: reporters,
   use: {
     baseURL: baseUrl,
     storageState: authStatePath,

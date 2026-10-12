@@ -39,6 +39,18 @@ export interface ControlCenterRun {
   exitCode: number | null;
   error?: string;
   parameters: Record<string, unknown>;
+  progress: {
+    total: number | null;
+    completed: number;
+    passed: number;
+    failed: number;
+    skipped: number;
+    running: number;
+    currentTest?: string;
+    percent?: number;
+    lastUpdatedAt?: string;
+  };
+  elapsedMs: number;
 }
 
 export interface RunPayload {

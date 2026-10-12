@@ -9,6 +9,18 @@ export interface RunParameters {
   headed: boolean;
 }
 
+export interface RunProgress {
+  total: number | null;
+  completed: number;
+  passed: number;
+  failed: number;
+  skipped: number;
+  running: number;
+  currentTest?: string;
+  percent?: number;
+  lastUpdatedAt?: string;
+}
+
 export interface RunRecord {
   runId: string;
   testId: string;
@@ -22,6 +34,8 @@ export interface RunRecord {
   exitCode: number | null;
   error?: string;
   parameters: RunParameters;
+  progress: RunProgress;
+  elapsedMs: number;
 }
 
 export interface ValidatedRunRequest {
@@ -35,5 +49,9 @@ export interface ValidatedRunRequest {
 }
 
 export interface RunnerLauncher {
-  launch(request: ValidatedRunRequest, onStarted: () => void): Promise<number>;
+  launch(
+    request: ValidatedRunRequest,
+    callbacks: { onStarted: () => void; onProgress: (progress: RunProgress) => void },
+    runId: string
+  ): Promise<number>;
 }

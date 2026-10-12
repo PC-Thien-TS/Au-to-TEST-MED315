@@ -2,11 +2,21 @@ import { randomUUID } from 'node:crypto';
 import type { TestDefinition } from '../../../registry/med315-test-registry.ts';
 import { SmartSmokeLauncher } from './adapter.ts';
 import { InMemoryRunStore, runStore } from './store.ts';
-import type { RunRecord, RunnerLauncher } from './types.ts';
+import type { RunProgress, RunRecord, RunnerLauncher } from './types.ts';
 import { RunnerApiError, validateRunRequest } from './validation.ts';
 
 function sanitizedError(_error: unknown): string {
   return 'Runner launcher failed.';
+}
+
+export function emptyProgress(): RunProgress {
+  return { total: null, completed: 0, passed: 0, failed: 0, skipped: 0, running: 0 };
+}
+
+export function elapsedFor(record: RunRecord, now = Date.now()): number {
+  if (!record.startedAt) return 0;
+  const end = record.completedAt ? Date.parse(record.completedAt) : now;
+  return Math.max(0, end - Date.parse(record.startedAt));
 }
 
 export class RunnerController {
@@ -38,13 +48,16 @@ export class RunnerController {
       startedAt: null,
       completedAt: null,
       exitCode: null,
-      parameters: request.parameters
+      parameters: request.parameters,
+      progress: emptyProgress(),
+      elapsedMs: 0
     };
     if (!this.store.claim(record.runId)) {
       throw new RunnerApiError(409, 'RUNNER_BUSY', 'Another automation run is active.');
     }
     this.store.save(record);
     queueMicrotask(() => void this.execute(record, request));
+    record.elapsedMs = elapsedFor(record);
     return record;
   }
 
@@ -56,10 +69,17 @@ export class RunnerController {
 
   private async execute(record: RunRecord, request: ReturnType<typeof validateRunRequest>): Promise<void> {
     try {
-      const exitCode = await this.launcher.launch(request, () => {
-        record.status = 'RUNNING';
-        record.startedAt = new Date().toISOString();
-      });
+      const exitCode = await this.launcher.launch(request, {
+        onStarted: () => {
+          record.status = 'RUNNING';
+          record.startedAt = new Date().toISOString();
+        },
+        onProgress: progress => {
+          record.progress = structuredClone(progress);
+          record.elapsedMs = elapsedFor(record);
+          this.store.save(record);
+        }
+      }, record.runId);
       record.exitCode = exitCode;
       record.status = exitCode === 0 ? 'PASSED' : 'FAILED';
     } catch (error) {
@@ -67,6 +87,7 @@ export class RunnerController {
       record.error = sanitizedError(error);
     } finally {
       record.completedAt = new Date().toISOString();
+      record.elapsedMs = elapsedFor(record);
       this.store.save(record);
       this.store.release(record.runId);
     }

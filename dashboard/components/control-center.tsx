@@ -9,6 +9,7 @@ import {
   availableModules,
   availableSuites,
   buildRunPayload,
+  formatElapsed,
   matchingTests,
   parameterDefaults,
   runEligibility,
@@ -295,6 +296,26 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
                   <dt className="text-muted-foreground">Completed</dt><dd>{formatTime(currentRun.completedAt)}</dd>
                   <dt className="text-muted-foreground">Exit code</dt><dd>{currentRun.exitCode ?? "—"}</dd>
                 </dl>
+                {currentRun.status === "QUEUED" ? (
+                  <div className="rounded-md bg-muted p-4 text-sm text-muted-foreground">Waiting for the runner to start…</div>
+                ) : currentRun.progress ? (
+                  <div className="space-y-3 rounded-md border p-4" data-testid="run-progress">
+                    <div className="flex items-center justify-between text-sm font-medium">
+                      <span>{currentRun.progress.completed} / {currentRun.progress.total ?? "?"} completed</span>
+                      <span>{currentRun.progress.percent ?? 0}%</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-muted">
+                      <div className="h-full bg-blue-600 transition-all" style={{ width: `${currentRun.progress.percent ?? 0}%` }} />
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-center text-sm">
+                      <div><div className="font-semibold text-green-700">{currentRun.progress.passed}</div><div className="text-muted-foreground">Passed</div></div>
+                      <div><div className="font-semibold text-red-700">{currentRun.progress.failed}</div><div className="text-muted-foreground">Failed</div></div>
+                      <div><div className="font-semibold">{currentRun.progress.skipped}</div><div className="text-muted-foreground">Skipped</div></div>
+                    </div>
+                    {currentRun.progress.currentTest && <div className="text-sm"><span className="text-muted-foreground">Current: </span>{currentRun.progress.currentTest}</div>}
+                    <div className="text-sm"><span className="text-muted-foreground">Elapsed: </span>{formatElapsed(currentRun.elapsedMs)}</div>
+                  </div>
+                ) : null}
                 {currentRun.error && <div className="rounded bg-red-50 p-3 text-sm text-red-700">{currentRun.error}</div>}
               </div>
             )}

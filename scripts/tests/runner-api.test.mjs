@@ -14,8 +14,8 @@ const validWarehouse = {
 };
 
 const immediateLauncher = (exitCode = 0) => ({
-  async launch(_request, onStarted) {
-    onStarted();
+  async launch(_request, callbacks) {
+    callbacks.onStarted();
     return exitCode;
   }
 });
@@ -113,8 +113,8 @@ test('adds AllowProduction only for an approved read-only Production request', (
 test('enforces a single active run', async () => {
   let complete;
   const launcher = {
-    launch(_request, onStarted) {
-      onStarted();
+    launch(_request, callbacks) {
+      callbacks.onStarted();
       return new Promise(resolve => { complete = resolve; });
     }
   };
@@ -154,8 +154,8 @@ test('run records expose only approved metadata', async () => {
   const controller = new RunnerController(new InMemoryRunStore(), immediateLauncher(0));
   const final = await waitForFinal(controller, controller.create(validWarehouse).runId);
   assert.deepEqual(Object.keys(final).sort(), [
-    'completedAt', 'createdAt', 'environment', 'exitCode', 'module', 'parameters',
-    'runId', 'startedAt', 'status', 'suite', 'testId'
+    'completedAt', 'createdAt', 'elapsedMs', 'environment', 'exitCode', 'module', 'parameters',
+    'progress', 'runId', 'startedAt', 'status', 'suite', 'testId'
   ]);
   for (const forbidden of ['username', 'password', 'token', 'cookie', 'storageState', 'environmentVariables']) {
     assert.equal(forbidden in final, false);
