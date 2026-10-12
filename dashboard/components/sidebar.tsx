@@ -6,10 +6,12 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import {
   LayoutDashboard,
+  PlayCircle,
 } from "lucide-react";
 
 const navigation = [
   { name: "MED315 Smoke", href: "/", icon: LayoutDashboard },
+  { name: "Control Center", href: "/control-center", icon: PlayCircle },
 ];
 
 export function Sidebar() {

@@ -1,0 +1,48 @@
+export type UiEnvironment = 'QA' | 'STAGING' | 'PRODUCTION';
+export type UiTestStatus = 'ACTIVE' | 'QUARANTINED' | 'DISABLED';
+export type UiRunStatus = 'QUEUED' | 'RUNNING' | 'PASSED' | 'FAILED' | 'ERROR';
+
+interface ParameterBase {
+  required?: boolean;
+  description?: string;
+}
+
+export type UiParameter =
+  | (ParameterBase & { type: 'string'; default?: string })
+  | (ParameterBase & { type: 'number'; default?: number; min?: number; max?: number })
+  | (ParameterBase & { type: 'boolean'; default?: boolean })
+  | (ParameterBase & { type: 'select'; default?: string; options: readonly string[] })
+  | (ParameterBase & { type: 'multi-select'; default?: readonly string[]; options: readonly string[] });
+
+export interface RegistryTestMetadata {
+  id: string;
+  name: string;
+  description?: string;
+  module: string;
+  suite: string;
+  environments: readonly UiEnvironment[];
+  status: UiTestStatus;
+  parameters: Readonly<Record<string, UiParameter>>;
+  readOnly: boolean;
+}
+
+export interface ControlCenterRun {
+  runId: string;
+  testId: string;
+  environment: UiEnvironment;
+  module: string;
+  suite: string;
+  status: UiRunStatus;
+  createdAt: string;
+  startedAt: string | null;
+  completedAt: string | null;
+  exitCode: number | null;
+  error?: string;
+  parameters: Record<string, unknown>;
+}
+
+export interface RunPayload {
+  testId: string;
+  environment: UiEnvironment;
+  parameters: Record<string, unknown>;
+}
