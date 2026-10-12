@@ -21,6 +21,27 @@ export interface RunProgress {
   lastUpdatedAt?: string;
 }
 
+export type EvidenceKind = 'screenshot' | 'trace' | 'errorContext';
+
+export interface EvidenceArtifact {
+  artifactId: string;
+  kind: EvidenceKind;
+  contentType: 'image/png' | 'application/zip' | 'text/markdown' | 'text/plain';
+  url: string;
+}
+
+export interface FailedTestEvidence {
+  id: string;
+  title: string;
+  file?: string;
+  errorSummary?: string;
+  artifacts: EvidenceArtifact[];
+}
+
+export interface RunEvidence {
+  failedTests: FailedTestEvidence[];
+}
+
 export interface RunRecord {
   runId: string;
   testId: string;
@@ -36,6 +57,7 @@ export interface RunRecord {
   parameters: RunParameters;
   progress: RunProgress;
   elapsedMs: number;
+  evidence: RunEvidence;
 }
 
 export interface ValidatedRunRequest {
@@ -51,7 +73,11 @@ export interface ValidatedRunRequest {
 export interface RunnerLauncher {
   launch(
     request: ValidatedRunRequest,
-    callbacks: { onStarted: () => void; onProgress: (progress: RunProgress) => void },
+    callbacks: {
+      onStarted: () => void;
+      onProgress: (progress: RunProgress) => void;
+      onEvidence: (evidence: RunEvidence) => void;
+    },
     runId: string
   ): Promise<number>;
 }

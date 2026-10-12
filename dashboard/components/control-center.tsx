@@ -37,6 +37,37 @@ function formatTime(value: string | null) {
   return value ? new Date(value).toLocaleString() : "—";
 }
 
+function FailureEvidence({ run }: { run: ControlCenterRun }) {
+  if (run.status !== "FAILED" || !run.evidence?.failedTests.length) return null;
+  return (
+    <div className="space-y-3 rounded-md border border-red-200 bg-red-50 p-4" data-testid="failure-evidence">
+      <h3 className="font-semibold text-red-900">Failure Evidence ({run.evidence.failedTests.length})</h3>
+      {run.evidence.failedTests.map(failure => {
+        const screenshot = failure.artifacts.find(item => item.kind === "screenshot");
+        const trace = failure.artifacts.find(item => item.kind === "trace");
+        const errorContext = failure.artifacts.find(item => item.kind === "errorContext");
+        return (
+          <div key={failure.id} className="space-y-2 rounded bg-background p-3 text-sm">
+            <div className="font-medium">{failure.title}</div>
+            {failure.file && <div className="text-xs text-muted-foreground">{failure.file}</div>}
+            {failure.errorSummary && <pre className="max-h-40 overflow-auto whitespace-pre-wrap rounded bg-muted p-2 text-xs">{failure.errorSummary}</pre>}
+            {screenshot && (
+              <a href={screenshot.url} target="_blank" rel="noreferrer" className="block">
+                <img src={screenshot.url} loading="lazy" alt={`Failure screenshot for ${failure.title}`} className="max-h-64 rounded border object-contain" />
+                <span className="mt-1 inline-block text-blue-700 underline">View Screenshot</span>
+              </a>
+            )}
+            <div className="flex flex-wrap gap-3">
+              {trace && <a href={trace.url} className="text-blue-700 underline">Download Trace</a>}
+              {errorContext && <a href={errorContext.url} target="_blank" rel="noreferrer" className="text-blue-700 underline">View Error Context</a>}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function ParameterInput({
   name,
   schema,
@@ -316,6 +347,7 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
                     <div className="text-sm"><span className="text-muted-foreground">Elapsed: </span>{formatElapsed(currentRun.elapsedMs)}</div>
                   </div>
                 ) : null}
+                <FailureEvidence run={currentRun} />
                 {currentRun.error && <div className="rounded bg-red-50 p-3 text-sm text-red-700">{currentRun.error}</div>}
               </div>
             )}

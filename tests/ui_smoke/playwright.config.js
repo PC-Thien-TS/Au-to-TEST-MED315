@@ -36,6 +36,11 @@ if (process.env.MED315_CONTROL_PROGRESS_FILE) {
     outputFile: process.env.MED315_CONTROL_PROGRESS_FILE
   }]);
 }
+if (process.env.MED315_CONTROL_EVIDENCE_FILE) {
+  reporters.push([path.resolve(__dirname, "reporters", "run-evidence.cjs"), {
+    outputFile: process.env.MED315_CONTROL_EVIDENCE_FILE
+  }]);
+}
 
 module.exports = defineConfig({
   testDir: __dirname,

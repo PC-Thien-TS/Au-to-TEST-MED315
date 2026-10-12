@@ -1,7 +1,7 @@
 import { spawn } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import type { RunProgress, RunnerLauncher, ValidatedRunRequest } from './types.ts';
+import type { RunEvidence, RunProgress, RunnerLauncher, ValidatedRunRequest } from './types.ts';
 
 const repositoryRoot = path.resolve(process.cwd(), '..');
 const runnerScript = path.join(repositoryRoot, 'scripts', 'run_med315_smoke.ps1');
@@ -38,18 +38,27 @@ export function buildSmartSmokeInvocation(request: ValidatedRunRequest): SmartSm
 export class SmartSmokeLauncher implements RunnerLauncher {
   launch(
     request: ValidatedRunRequest,
-    callbacks: { onStarted: () => void; onProgress: (progress: RunProgress) => void },
+    callbacks: {
+      onStarted: () => void;
+      onProgress: (progress: RunProgress) => void;
+      onEvidence: (evidence: RunEvidence) => void;
+    },
     runId: string
   ): Promise<number> {
     const invocation = buildSmartSmokeInvocation(request);
     const progressFile = path.join(repositoryRoot, 'artifacts', 'control-runs', runId, 'progress.json');
+    const evidenceFile = path.join(repositoryRoot, 'artifacts', 'control-runs', runId, 'evidence.json');
     return new Promise((resolve, reject) => {
       const child = spawn(/* turbopackIgnore: true */ invocation.executable, invocation.args, {
         cwd: invocation.cwd,
         shell: invocation.shell,
         windowsHide: true,
         stdio: 'ignore',
-        env: { ...process.env, MED315_CONTROL_PROGRESS_FILE: progressFile }
+        env: {
+          ...process.env,
+          MED315_CONTROL_PROGRESS_FILE: progressFile,
+          MED315_CONTROL_EVIDENCE_FILE: evidenceFile
+        }
       });
       let reading = false;
       let lastPayload = '';
@@ -81,6 +90,23 @@ export class SmartSmokeLauncher implements RunnerLauncher {
       child.once('close', async code => {
         clearInterval(timer);
         await readProgress();
+        try {
+          const manifest = JSON.parse(await readFile(evidenceFile, 'utf8')) as RunEvidence;
+          callbacks.onEvidence({ failedTests: (manifest.failedTests || []).map(test => ({
+            id: test.id,
+            title: test.title,
+            ...(test.file ? { file: test.file } : {}),
+            ...(test.errorSummary ? { errorSummary: test.errorSummary } : {}),
+            artifacts: (test.artifacts || []).map(artifact => ({
+              artifactId: artifact.artifactId,
+              kind: artifact.kind,
+              contentType: artifact.contentType,
+              url: `/api/runs/${encodeURIComponent(runId)}/evidence/${encodeURIComponent(artifact.artifactId)}`
+            }))
+          })) });
+        } catch {
+          callbacks.onEvidence({ failedTests: [] });
+        }
         if (!started) return;
         resolve(code ?? 1);
       });

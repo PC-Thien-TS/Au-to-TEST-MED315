@@ -50,7 +50,8 @@ export class RunnerController {
       exitCode: null,
       parameters: request.parameters,
       progress: emptyProgress(),
-      elapsedMs: 0
+      elapsedMs: 0,
+      evidence: { failedTests: [] }
     };
     if (!this.store.claim(record.runId)) {
       throw new RunnerApiError(409, 'RUNNER_BUSY', 'Another automation run is active.');
@@ -77,6 +78,10 @@ export class RunnerController {
         onProgress: progress => {
           record.progress = structuredClone(progress);
           record.elapsedMs = elapsedFor(record);
+          this.store.save(record);
+        },
+        onEvidence: evidence => {
+          record.evidence = structuredClone(evidence);
           this.store.save(record);
         }
       }, record.runId);

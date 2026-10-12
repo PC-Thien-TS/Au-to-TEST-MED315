@@ -51,6 +51,20 @@ export interface ControlCenterRun {
     lastUpdatedAt?: string;
   };
   elapsedMs: number;
+  evidence: {
+    failedTests: Array<{
+      id: string;
+      title: string;
+      file?: string;
+      errorSummary?: string;
+      artifacts: Array<{
+        artifactId: string;
+        kind: 'screenshot' | 'trace' | 'errorContext';
+        contentType: 'image/png' | 'application/zip' | 'text/markdown' | 'text/plain';
+        url: string;
+      }>;
+    }>;
+  };
 }
 
 export interface RunPayload {

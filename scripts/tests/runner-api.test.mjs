@@ -154,7 +154,7 @@ test('run records expose only approved metadata', async () => {
   const controller = new RunnerController(new InMemoryRunStore(), immediateLauncher(0));
   const final = await waitForFinal(controller, controller.create(validWarehouse).runId);
   assert.deepEqual(Object.keys(final).sort(), [
-    'completedAt', 'createdAt', 'elapsedMs', 'environment', 'exitCode', 'module', 'parameters',
+    'completedAt', 'createdAt', 'elapsedMs', 'environment', 'evidence', 'exitCode', 'module', 'parameters',
     'progress', 'runId', 'startedAt', 'status', 'suite', 'testId'
   ]);
   for (const forbidden of ['username', 'password', 'token', 'cookie', 'storageState', 'environmentVariables']) {
