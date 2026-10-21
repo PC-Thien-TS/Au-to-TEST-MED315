@@ -24,6 +24,18 @@ export interface RegistryTestMetadata {
   status: UiTestStatus;
   parameters: Readonly<Record<string, UiParameter>>;
   readOnly: boolean;
+  roles: readonly string[];
+}
+
+export interface ProfileMetadata { id: string; name: string; roles: readonly string[]; environments: readonly UiEnvironment[]; status: 'ACTIVE' | 'DISABLED'; }
+export interface BranchMetadata {
+  id: string;
+  name: string;
+  environments: readonly UiEnvironment[];
+  status: 'ACTIVE' | 'DISABLED';
+  clusterId?: string;
+  specialty?: string;
+  tags?: readonly string[];
 }
 
 export interface ControlCenterRun {
@@ -65,10 +77,17 @@ export interface ControlCenterRun {
       }>;
     }>;
   };
+  profileId: string;
+  profileName: string;
+  roleAliases: readonly string[];
+  branchId: string;
+  branchName: string;
 }
 
 export interface RunPayload {
   testId: string;
   environment: UiEnvironment;
+  profileId: string;
+  branchId: string;
   parameters: Record<string, unknown>;
 }

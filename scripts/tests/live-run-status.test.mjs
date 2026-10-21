@@ -7,6 +7,8 @@ import { InMemoryRunStore } from '../../dashboard/lib/runner-api/store.ts';
 import { formatElapsed, shouldPoll } from '../../dashboard/lib/control-center/model.ts';
 
 const require = createRequire(import.meta.url);
+process.env.MED315_USERNAME ||= 'synthetic-control-user';
+process.env.MED315_PASSWORD ||= 'synthetic-control-password';
 const { ProgressState, safeTitle } = require('../../tests/ui_smoke/reporters/live-progress.cjs');
 
 const clock = () => '2026-10-12T10:00:00.000Z';
@@ -93,7 +95,7 @@ test('controller status API model receives reporter progress safely', async () =
     return 0;
   } };
   const controller = new RunnerController(new InMemoryRunStore(), launcher);
-  const accepted = controller.create({ testId: 'SMOKE-VACCINE', environment: 'STAGING', parameters: {} });
+  const accepted = controller.create({ testId: 'SMOKE-VACCINE', environment: 'STAGING', profileId: 'DEFAULT', branchId: 'DEFAULT_BRANCH', parameters: {} });
   await new Promise(resolve => setTimeout(resolve, 1));
   const exposed = controller.get(accepted.runId);
   assert.equal(exposed.progress.currentTest, 'safe title');

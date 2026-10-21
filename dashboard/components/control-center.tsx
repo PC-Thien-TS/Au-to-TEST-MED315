@@ -9,6 +9,8 @@ import {
   availableModules,
   availableSuites,
   buildRunPayload,
+  compatibleBranches,
+  compatibleProfiles,
   formatElapsed,
   matchingTests,
   parameterDefaults,
@@ -19,6 +21,8 @@ import {
 } from "@/lib/control-center/model";
 import type {
   ControlCenterRun,
+  BranchMetadata,
+  ProfileMetadata,
   RegistryTestMetadata,
   UiEnvironment,
   UiParameter,
@@ -137,7 +141,11 @@ function ParameterInput({
   );
 }
 
-export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[] }) {
+export function ControlCenter({ tests, profiles, branches }: {
+  tests: readonly RegistryTestMetadata[];
+  profiles: readonly ProfileMetadata[];
+  branches: readonly BranchMetadata[];
+}) {
   const environments = useMemo(() => availableEnvironments(tests), [tests]);
   const [environment, setEnvironment] = useState<UiEnvironment>(
     environments.includes("STAGING") ? "STAGING" : environments[0]
@@ -150,6 +158,10 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
   const firstActiveId = filteredTests.find(test => test.status === "ACTIVE")?.id ?? filteredTests[0]?.id ?? "";
   const [testId, setTestId] = useState(firstActiveId);
   const selectedTest = filteredTests.find(test => test.id === testId);
+  const selectableProfiles = useMemo(() => compatibleProfiles(profiles, selectedTest, environment), [profiles, selectedTest, environment]);
+  const selectableBranches = useMemo(() => compatibleBranches(branches, environment), [branches, environment]);
+  const [profileId, setProfileId] = useState('DEFAULT');
+  const [branchId, setBranchId] = useState('DEFAULT_BRANCH');
   const [parameters, setParameters] = useState<Record<string, unknown>>(() => parameterDefaults(selectedTest));
   const [parameterErrors, setParameterErrors] = useState<Record<string, string>>({});
   const [productionConfirmed, setProductionConfirmed] = useState(false);
@@ -176,6 +188,14 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
   }, [selectedTest?.id, environment]);
 
   useEffect(() => {
+    if (!selectableProfiles.some(profile => profile.id === profileId)) setProfileId(selectableProfiles[0]?.id ?? '');
+  }, [profileId, selectableProfiles]);
+
+  useEffect(() => {
+    if (!selectableBranches.some(branch => branch.id === branchId)) setBranchId(selectableBranches[0]?.id ?? '');
+  }, [branchId, selectableBranches]);
+
+  useEffect(() => {
     if (!currentRun || !shouldPoll(currentRun.status)) return;
     let cancelled = false;
     const timer = window.setTimeout(async () => {
@@ -195,6 +215,7 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
   }, [currentRun]);
 
   const eligibility = runEligibility(selectedTest, environment, productionConfirmed);
+  const contextReady = Boolean(profileId && branchId);
   const runActive = currentRun ? shouldPoll(currentRun.status) : false;
   const currentRunTest = currentRun ? tests.find(test => test.id === currentRun.testId) : undefined;
 
@@ -202,14 +223,14 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
     if (!selectedTest) return;
     const errors = validateUiParameters(selectedTest, parameters);
     setParameterErrors(errors);
-    if (Object.keys(errors).length || !eligibility.runnable) return;
+    if (Object.keys(errors).length || !eligibility.runnable || !contextReady) return;
     setSubmitting(true);
     setApiError(null);
     try {
       const response = await fetch("/api/runs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildRunPayload(selectedTest, environment, parameters))
+        body: JSON.stringify(buildRunPayload(selectedTest, environment, profileId, branchId, parameters))
       });
       const payload = await response.json();
       if (!response.ok) {
@@ -267,6 +288,18 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
                   ))}
                 </select>
               </label>
+              <label className="text-sm font-medium">Profile
+                <select aria-label="Profile" className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={profileId}
+                  onChange={(event) => setProfileId(event.target.value)}>
+                  {selectableProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+                </select>
+              </label>
+              <label className="text-sm font-medium">Branch
+                <select aria-label="Branch" className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={branchId}
+                  onChange={(event) => setBranchId(event.target.value)}>
+                  {selectableBranches.map(branch => <option key={branch.id} value={branch.id}>{branch.name}</option>)}
+                </select>
+              </label>
             </div>
 
             {selectedTest?.description && <p className="rounded-md bg-muted p-3 text-sm">{selectedTest.description}</p>}
@@ -297,7 +330,7 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
             <button
               type="button"
               onClick={startRun}
-              disabled={submitting || runActive || !eligibility.runnable}
+              disabled={submitting || runActive || !eligibility.runnable || !contextReady}
               className="flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Play className="h-5 w-5" />{submitting ? "Submitting…" : runActive ? "Run in progress" : "RUN"}
@@ -322,6 +355,8 @@ export function ControlCenter({ tests }: { tests: readonly RegistryTestMetadata[
                   <dt className="text-muted-foreground">Environment</dt><dd>{currentRun.environment}</dd>
                   <dt className="text-muted-foreground">Module</dt><dd>{currentRun.module}</dd>
                   <dt className="text-muted-foreground">Suite</dt><dd>{currentRun.suite}</dd>
+                  <dt className="text-muted-foreground">Profile</dt><dd>{currentRun.profileName}</dd>
+                  <dt className="text-muted-foreground">Branch</dt><dd>{currentRun.branchName}</dd>
                   <dt className="text-muted-foreground">Created</dt><dd>{formatTime(currentRun.createdAt)}</dd>
                   <dt className="text-muted-foreground">Started</dt><dd>{formatTime(currentRun.startedAt)}</dd>
                   <dt className="text-muted-foreground">Completed</dt><dd>{formatTime(currentRun.completedAt)}</dd>

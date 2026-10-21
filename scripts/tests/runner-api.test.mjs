@@ -7,9 +7,14 @@ import { assertLocalSameOrigin } from '../../dashboard/lib/runner-api/security.t
 import { InMemoryRunStore } from '../../dashboard/lib/runner-api/store.ts';
 import { RunnerApiError, validateRunRequest } from '../../dashboard/lib/runner-api/validation.ts';
 
+process.env.MED315_USERNAME ||= 'synthetic-control-user';
+process.env.MED315_PASSWORD ||= 'synthetic-control-password';
+
 const validWarehouse = {
   testId: 'SMOKE-WAREHOUSE',
   environment: 'STAGING',
+  profileId: 'DEFAULT',
+  branchId: 'DEFAULT_BRANCH',
   parameters: { workers: 2, retries: 0, headed: false }
 };
 
@@ -154,8 +159,8 @@ test('run records expose only approved metadata', async () => {
   const controller = new RunnerController(new InMemoryRunStore(), immediateLauncher(0));
   const final = await waitForFinal(controller, controller.create(validWarehouse).runId);
   assert.deepEqual(Object.keys(final).sort(), [
-    'completedAt', 'createdAt', 'elapsedMs', 'environment', 'evidence', 'exitCode', 'module', 'parameters',
-    'progress', 'runId', 'startedAt', 'status', 'suite', 'testId'
+    'branchId', 'branchName', 'completedAt', 'createdAt', 'elapsedMs', 'environment', 'evidence', 'exitCode',
+    'module', 'parameters', 'profileId', 'profileName', 'progress', 'roleAliases', 'runId', 'startedAt', 'status', 'suite', 'testId'
   ]);
   for (const forbidden of ['username', 'password', 'token', 'cookie', 'storageState', 'environmentVariables']) {
     assert.equal(forbidden in final, false);

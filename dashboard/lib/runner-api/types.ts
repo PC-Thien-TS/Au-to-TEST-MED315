@@ -58,6 +58,11 @@ export interface RunRecord {
   progress: RunProgress;
   elapsedMs: number;
   evidence: RunEvidence;
+  profileId: string;
+  profileName: string;
+  roleAliases: readonly string[];
+  branchId: string;
+  branchName: string;
 }
 
 export interface ValidatedRunRequest {
@@ -68,6 +73,12 @@ export interface ValidatedRunRequest {
   runnerType: 'SMART_SMOKE';
   readOnly: boolean;
   parameters: RunParameters;
+  profileId: string;
+  profileName: string;
+  roleAliases: readonly string[];
+  branchId: string;
+  branchName: string;
+  environmentOverrides: Readonly<Partial<Record<'MED315_USERNAME' | 'MED315_PASSWORD' | 'MED315_COMPANY' | 'MED315_BRANCH', string>>>;
 }
 
 export interface RunnerLauncher {

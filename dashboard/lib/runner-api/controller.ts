@@ -51,7 +51,12 @@ export class RunnerController {
       parameters: request.parameters,
       progress: emptyProgress(),
       elapsedMs: 0,
-      evidence: { failedTests: [] }
+      evidence: { failedTests: [] },
+      profileId: request.profileId,
+      profileName: request.profileName,
+      roleAliases: [...request.roleAliases],
+      branchId: request.branchId,
+      branchName: request.branchName
     };
     if (!this.store.claim(record.runId)) {
       throw new RunnerApiError(409, 'RUNNER_BUSY', 'Another automation run is active.');

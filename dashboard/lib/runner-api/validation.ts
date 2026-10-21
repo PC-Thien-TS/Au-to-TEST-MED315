@@ -6,8 +6,9 @@ import {
   type TestParameter
 } from '../../../registry/med315-test-registry.ts';
 import type { RunParameters, ValidatedRunRequest } from './types.ts';
+import { ExecutionContextError, resolveExecutionContext } from '../../../registry/med315-execution-context.ts';
 
-const ALLOWED_REQUEST_FIELDS = new Set(['testId', 'environment', 'parameters']);
+const ALLOWED_REQUEST_FIELDS = new Set(['testId', 'environment', 'profileId', 'branchId', 'parameters']);
 const DEFAULT_PARAMETERS: RunParameters = { workers: 1, retries: 0, headed: false };
 
 export class RunnerApiError extends Error {
@@ -80,6 +81,15 @@ export function validateRunRequest(
   if (definition.execution.runnerType !== 'SMART_SMOKE') {
     throw new RunnerApiError(400, 'UNSUPPORTED_RUNNER', 'Runner type is not supported by CONTROL-002.');
   }
+  if (typeof input.profileId !== 'string' || !input.profileId) throw new RunnerApiError(400, 'MISSING_PROFILE', 'profileId is required.');
+  if (typeof input.branchId !== 'string' || !input.branchId) throw new RunnerApiError(400, 'MISSING_BRANCH', 'branchId is required.');
+  let context;
+  try {
+    context = resolveExecutionContext({ profileId: input.profileId, branchId: input.branchId, environment, testRoles: definition.roles });
+  } catch (error) {
+    if (error instanceof ExecutionContextError) throw new RunnerApiError(error.status, error.code, error.message);
+    throw error;
+  }
 
   const supplied = input.parameters ?? {};
   if (!supplied || typeof supplied !== 'object' || Array.isArray(supplied)) {
@@ -109,6 +119,12 @@ export function validateRunRequest(
     suite: definition.suite,
     runnerType: 'SMART_SMOKE',
     readOnly: definition.execution.readOnly,
-    parameters: parameters as unknown as RunParameters
+    parameters: parameters as unknown as RunParameters,
+    profileId: context.profile.id,
+    profileName: context.profile.name,
+    roleAliases: context.profile.roles,
+    branchId: context.branch.id,
+    branchName: context.branch.name,
+    environmentOverrides: context.environmentOverrides
   };
 }

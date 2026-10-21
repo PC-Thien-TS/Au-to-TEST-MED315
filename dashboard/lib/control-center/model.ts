@@ -1,5 +1,7 @@
 import type {
   RegistryTestMetadata,
+  ProfileMetadata,
+  BranchMetadata,
   RunPayload,
   UiEnvironment,
   UiParameter,
@@ -37,6 +39,15 @@ export function matchingTests(
 ): RegistryTestMetadata[] {
   return tests.filter(test =>
     test.environments.includes(environment) && test.suite === suite && test.module === module);
+}
+
+export function compatibleProfiles(profiles: readonly ProfileMetadata[], test: RegistryTestMetadata | undefined, environment: UiEnvironment): ProfileMetadata[] {
+  if (!test) return [];
+  return profiles.filter(profile => profile.status === 'ACTIVE' && profile.environments.includes(environment) && test.roles.some(role => profile.roles.includes(role)));
+}
+
+export function compatibleBranches(branches: readonly BranchMetadata[], environment: UiEnvironment): BranchMetadata[] {
+  return branches.filter(branch => branch.status === 'ACTIVE' && branch.environments.includes(environment));
 }
 
 export function parameterDefaults(test?: RegistryTestMetadata): Record<string, unknown> {
@@ -100,12 +111,14 @@ export function runEligibility(
 export function buildRunPayload(
   test: RegistryTestMetadata,
   environment: UiEnvironment,
+  profileId: string,
+  branchId: string,
   parameters: Record<string, unknown>
 ): RunPayload {
   const approvedParameters = Object.fromEntries(Object.keys(test.parameters)
     .filter(name => parameters[name] !== undefined)
     .map(name => [name, parameters[name]]));
-  return { testId: test.id, environment, parameters: approvedParameters };
+  return { testId: test.id, environment, profileId, branchId, parameters: approvedParameters };
 }
 
 export function apiErrorMessage(status: number, message?: string): string {

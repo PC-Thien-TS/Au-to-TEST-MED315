@@ -35,6 +35,20 @@ export function buildSmartSmokeInvocation(request: ValidatedRunRequest): SmartSm
   return { executable: 'powershell.exe', args, cwd: repositoryRoot, shell: false };
 }
 
+export function buildChildEnvironment(
+  baseEnvironment: NodeJS.ProcessEnv,
+  request: ValidatedRunRequest,
+  progressFile: string,
+  evidenceFile: string
+): NodeJS.ProcessEnv {
+  return {
+    ...baseEnvironment,
+    MED315_CONTROL_PROGRESS_FILE: progressFile,
+    MED315_CONTROL_EVIDENCE_FILE: evidenceFile,
+    ...request.environmentOverrides
+  };
+}
+
 export class SmartSmokeLauncher implements RunnerLauncher {
   launch(
     request: ValidatedRunRequest,
@@ -54,11 +68,7 @@ export class SmartSmokeLauncher implements RunnerLauncher {
         shell: invocation.shell,
         windowsHide: true,
         stdio: 'ignore',
-        env: {
-          ...process.env,
-          MED315_CONTROL_PROGRESS_FILE: progressFile,
-          MED315_CONTROL_EVIDENCE_FILE: evidenceFile
-        }
+        env: buildChildEnvironment(process.env, request, progressFile, evidenceFile)
       });
       let reading = false;
       let lastPayload = '';
