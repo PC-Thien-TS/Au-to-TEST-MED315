@@ -70,7 +70,7 @@ export interface ValidatedRunRequest {
   environment: TestEnvironment;
   module: TestModule;
   suite: TestSuite;
-  runnerType: 'SMART_SMOKE';
+  runnerType: 'SMART_SMOKE' | 'PLAYWRIGHT_PERMISSION';
   readOnly: boolean;
   parameters: RunParameters;
   profileId: string;
@@ -78,7 +78,7 @@ export interface ValidatedRunRequest {
   roleAliases: readonly string[];
   branchId: string;
   branchName: string;
-  environmentOverrides: Readonly<Partial<Record<'MED315_USERNAME' | 'MED315_PASSWORD' | 'MED315_COMPANY' | 'MED315_BRANCH', string>>>;
+  environmentOverrides: Readonly<Partial<Record<'MED315_USERNAME' | 'MED315_PASSWORD' | 'MED315_COMPANY' | 'MED315_BRANCH' | 'MED315_QA_KPI_DASHBOARD_PATH', string>>>;
 }
 
 export interface RunnerLauncher {

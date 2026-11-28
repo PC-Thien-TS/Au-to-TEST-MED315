@@ -20,9 +20,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={inter.className}>
         <Providers>
-          <div className="flex h-screen">
+          <div className="flex min-h-screen flex-col md:h-screen md:flex-row">
             <Sidebar />
-            <main className="flex-1 overflow-auto">
+            <main className="min-w-0 flex-1 overflow-auto">
               {children}
             </main>
           </div>

@@ -78,7 +78,7 @@ export function validateRunRequest(
   if (environment === 'PRODUCTION' && !definition.execution.readOnly) {
     throw new RunnerApiError(403, 'UNSAFE_PRODUCTION_RUN', 'Production requires a read-only registry entry.');
   }
-  if (definition.execution.runnerType !== 'SMART_SMOKE') {
+  if (!['SMART_SMOKE', 'PLAYWRIGHT_PERMISSION'].includes(definition.execution.runnerType)) {
     throw new RunnerApiError(400, 'UNSUPPORTED_RUNNER', 'Runner type is not supported by CONTROL-002.');
   }
   if (typeof input.profileId !== 'string' || !input.profileId) throw new RunnerApiError(400, 'MISSING_PROFILE', 'profileId is required.');
@@ -117,7 +117,7 @@ export function validateRunRequest(
     environment,
     module: definition.execution.runner.module,
     suite: definition.suite,
-    runnerType: 'SMART_SMOKE',
+    runnerType: definition.execution.runnerType as 'SMART_SMOKE' | 'PLAYWRIGHT_PERMISSION',
     readOnly: definition.execution.readOnly,
     parameters: parameters as unknown as RunParameters,
     profileId: context.profile.id,

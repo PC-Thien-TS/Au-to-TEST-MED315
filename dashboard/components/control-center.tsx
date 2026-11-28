@@ -293,6 +293,7 @@ export function ControlCenter({ tests, profiles, branches }: {
                   onChange={(event) => setProfileId(event.target.value)}>
                   {selectableProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
                 </select>
+                {!selectableProfiles.length && <span className="mt-1 block text-xs text-destructive">No configured profile is available for this test.</span>}
               </label>
               <label className="text-sm font-medium">Branch
                 <select aria-label="Branch" className="mt-1 w-full rounded-md border bg-background px-3 py-2" value={branchId}

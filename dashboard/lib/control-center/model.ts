@@ -43,7 +43,7 @@ export function matchingTests(
 
 export function compatibleProfiles(profiles: readonly ProfileMetadata[], test: RegistryTestMetadata | undefined, environment: UiEnvironment): ProfileMetadata[] {
   if (!test) return [];
-  return profiles.filter(profile => profile.status === 'ACTIVE' && profile.environments.includes(environment) && test.roles.some(role => profile.roles.includes(role)));
+  return profiles.filter(profile => profile.status === 'ACTIVE' && profile.configured && profile.environments.includes(environment) && test.roles.some(role => profile.roles.includes(role)));
 }
 
 export function compatibleBranches(branches: readonly BranchMetadata[], environment: UiEnvironment): BranchMetadata[] {

@@ -1,5 +1,5 @@
 import { getAllTests } from '../../../registry/med315-test-registry.ts';
-import { getAllProfiles } from '../../../registry/med315-profiles.ts';
+import { getAllProfiles, isProfileConfigured } from '../../../registry/med315-profiles.ts';
 import { getBranchCatalog, loadExecutionEnvironment } from '../../../registry/med315-execution-context.ts';
 import type { BranchMetadata, ProfileMetadata, RegistryTestMetadata } from './types.ts';
 
@@ -19,7 +19,12 @@ export function getControlCenterMetadata(): readonly RegistryTestMetadata[] {
 }
 
 export function getProfileMetadata(): readonly ProfileMetadata[] {
-  return getAllProfiles().map(({ id, name, roles, environments, status }) => ({ id, name, roles: [...roles], environments: [...environments], status }));
+  const environment = loadExecutionEnvironment();
+  return getAllProfiles().map(profile => ({
+    id: profile.id, name: profile.name, roles: [...profile.roles], environments: [...profile.environments], status: profile.status,
+    configured: isProfileConfigured(profile, environment),
+    ...(profile.personaId ? { personaId: profile.personaId } : {})
+  }));
 }
 
 export function getBranchMetadata(): readonly BranchMetadata[] {

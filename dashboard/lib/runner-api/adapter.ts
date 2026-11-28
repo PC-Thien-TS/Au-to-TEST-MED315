@@ -14,6 +14,16 @@ export interface SmartSmokeInvocation {
 }
 
 export function buildSmartSmokeInvocation(request: ValidatedRunRequest): SmartSmokeInvocation {
+  if (request.runnerType === 'PLAYWRIGHT_PERMISSION') {
+    if (request.environment !== 'QA') throw new Error('KPI permission runner is restricted to QA.');
+    const persona = request.roleAliases[0];
+    return {
+      executable: 'powershell.exe',
+      args: ['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(repositoryRoot, 'scripts', 'run_med315_kpi_permission.ps1'),'-Environment','QA','-Persona',persona,'-Workers',String(request.parameters.workers),'-Retries',String(request.parameters.retries),...(request.parameters.headed ? ['-Headed'] : [])],
+      cwd: repositoryRoot,
+      shell: false
+    };
+  }
   const args = [
     '-NoProfile',
     '-NonInteractive',

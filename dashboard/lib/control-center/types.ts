@@ -27,7 +27,7 @@ export interface RegistryTestMetadata {
   roles: readonly string[];
 }
 
-export interface ProfileMetadata { id: string; name: string; roles: readonly string[]; environments: readonly UiEnvironment[]; status: 'ACTIVE' | 'DISABLED'; }
+export interface ProfileMetadata { id: string; name: string; roles: readonly string[]; environments: readonly UiEnvironment[]; status: 'ACTIVE' | 'DISABLED'; configured: boolean; personaId?: string; }
 export interface BranchMetadata {
   id: string;
   name: string;
