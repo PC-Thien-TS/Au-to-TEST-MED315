@@ -286,6 +286,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 - Chrome local-network permission helper.
 - CLI worker override for parallel execution.
 - Runner module selection with friendly names, configurable workers/retries, and optional headed mode.
+- Separate QA/STAGING pregnancy functional foundation with dynamic IDs, exact-set recommendation assertions, and fail-closed mutation helpers.
 
 ## Capabilities Not Yet Implemented
 
@@ -293,6 +294,7 @@ The application was observed sending `PUT /api/DiemThuong/UpdateDiemNamTruoc` af
 - Functional form validation.
 - Create, update, delete, and state-transition tests in safe environments.
 - End-to-end business workflows across modules.
+- Runtime-verified pregnancy recommendation POC; local dedicated fixture configuration is still required.
 - Test-data setup, isolation, cleanup, or synthetic-data conventions.
 - Multi-role and permission-matrix testing.
 - API contract, schema, and UI/API consistency testing.

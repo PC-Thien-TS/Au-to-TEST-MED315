@@ -1,4 +1,5 @@
 import { expect, Page } from '@playwright/test';
+import { retryInitialReadiness } from './auth-readiness.cjs';
 
 function environment(name: string): string | undefined {
   return (globalThis as typeof globalThis & {
@@ -39,9 +40,68 @@ export async function grantMed315Permissions(page: Page): Promise<void> {
 }
 
 export async function assertMed315Authenticated(page: Page): Promise<void> {
+  try {
+    await expect(page.getByRole('menuitem', { name: 'Hệ thống', exact: true })).toBeVisible({ timeout: 20_000 });
+  } catch (error) {
+    const loginVisible = await page.getByRole('button', { name: 'Đăng nhập', exact: true }).isVisible().catch(() => false);
+    if (loginVisible) throw new Error('BLOCKED_AUTHENTICATION: login UI remains visible after authentication.');
+    throw error;
+  }
   await expect(page).not.toHaveURL(/\/login/i);
-  await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeHidden();
-  await expect(page.getByRole('menuitem', { name: 'Hệ thống', exact: true })).toBeVisible({ timeout: 20_000 });
+}
+
+async function navigateAndWaitForUi(page: Page, url: string, ready: () => Promise<void>): Promise<void> {
+  const diagnostics = { failedScripts: 0, failedOther: 0, consoleErrors: 0, scriptsRequested: 0, scriptsResponded: 0 };
+  let attempts = 0;
+  const onRequest = (request: { resourceType(): string }) => { if (request.resourceType() === 'script') diagnostics.scriptsRequested++; };
+  const onResponse = (response: { request(): { resourceType(): string } }) => {
+    if (response.request().resourceType() === 'script') diagnostics.scriptsResponded++;
+  };
+  const onFailed = (request: { resourceType(): string }) => {
+    if (request.resourceType() === 'script') diagnostics.failedScripts++;
+    else diagnostics.failedOther++;
+  };
+  const onConsole = (message: { type(): string }) => { if (message.type() === 'error') diagnostics.consoleErrors++; };
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfailed', onFailed);
+  page.on('console', onConsole);
+  try {
+    await retryInitialReadiness(
+      async number => {
+        attempts = number;
+        const response = await page.goto(url, { waitUntil: 'commit', timeout: 25_000 });
+        if (response && [401, 403].includes(response.status())) {
+          throw new Error(`BLOCKED_AUTHORIZATION: navigation returned HTTP ${response.status()}`);
+        }
+        await ready();
+      },
+      async error => {
+        if (error instanceof Error && error.message.includes('BLOCKED_AUTHORIZATION:')) return 'PERMISSION_DENIED';
+        const loginVisible = await page.getByRole('button', { name: 'Đăng nhập', exact: true }).isVisible().catch(() => false);
+        return loginVisible && !url.endsWith('/login') ? 'AUTH_EXPIRED' : 'ENVIRONMENT_TRANSIENT';
+      },
+      (attempt, classification) => {
+        if (classification !== 'READY') {
+          console.warn(`MED315_READINESS attempt=${attempt} classification=${classification} host=${new URL(url).hostname} failedRequests=${diagnostics.failedScripts + diagnostics.failedOther} consoleErrors=${diagnostics.consoleErrors}`);
+        }
+      }
+    );
+  } catch (error) {
+    const state = await page.evaluate(() => document.readyState).catch(() => 'unavailable');
+    const loginVisible = await page.getByRole('button', { name: 'Đăng nhập', exact: true }).isVisible().catch(() => false);
+    const menuVisible = await page.getByRole('menuitem', { name: 'Hệ thống', exact: true }).isVisible().catch(() => false);
+    const category = error instanceof Error && error.message.includes('BLOCKED_AUTHORIZATION:') ? 'BLOCKED_AUTHORIZATION' :
+      loginVisible && !url.endsWith('/login') ? 'AUTH_EXPIRED' : 'BLOCKED_ENVIRONMENT';
+    const currentUrl = page.url() === 'about:blank' ? url : page.url();
+    const safeUrl = new URL(currentUrl);
+    throw new Error(`${category}: initial MED315 UI readiness failed (url=${safeUrl.origin}${safeUrl.pathname}, readyState=${state}, loginVisible=${loginVisible}, menuVisible=${menuVisible}, attempts=${attempts}, diagnostics=${JSON.stringify(diagnostics)}): ${error instanceof Error ? error.message : String(error)}`);
+  } finally {
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('requestfailed', onFailed);
+    page.off('console', onConsole);
+  }
 }
 
 export async function authenticateMed315(page: Page): Promise<void> {
@@ -49,7 +109,10 @@ export async function authenticateMed315(page: Page): Promise<void> {
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await grantMed315Permissions(page);
-  await page.goto(`${med315Config.baseUrl}/login`);
+  await navigateAndWaitForUi(page, `${med315Config.baseUrl}/login`, async () => {
+    await expect(page.getByRole('textbox', { name: 'Tên tài khoản' })).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByRole('textbox', { name: 'Mật khẩu' })).toBeEnabled();
+  });
   await page.getByRole('textbox', { name: 'Tên tài khoản' }).fill(credentials.username);
   await page.getByRole('textbox', { name: 'Mật khẩu' }).fill(credentials.password);
   await page.getByRole('combobox', { name: 'Chọn công ty' }).click();
@@ -66,6 +129,8 @@ export async function loginMed315(page: Page): Promise<void> {
   // their current structure while avoiding a repeated full UI login.
   await page.setViewportSize({ width: 1440, height: 900 });
   await grantMed315Permissions(page);
-  await page.goto(med315Config.baseUrl);
+  await navigateAndWaitForUi(page, med315Config.baseUrl, async () => {
+    await expect(page.getByRole('menuitem', { name: 'Hệ thống', exact: true })).toBeVisible({ timeout: 25_000 });
+  });
   await assertMed315Authenticated(page);
 }

@@ -21,7 +21,7 @@ export interface BranchDefinition {
 export interface ResolvedExecutionContext {
   profile: { id: string; name: string; roles: readonly string[] };
   branch: { id: string; name: string };
-  environmentOverrides: Readonly<Partial<Record<'MED315_USERNAME' | 'MED315_PASSWORD' | 'MED315_COMPANY' | 'MED315_BRANCH', string>>>;
+  environmentOverrides: Readonly<Partial<Record<'MED315_USERNAME' | 'MED315_PASSWORD' | 'MED315_COMPANY' | 'MED315_BRANCH' | 'MED315_QA_KPI_DASHBOARD_PATH', string>>>;
 }
 
 export class ExecutionContextError extends Error {
@@ -84,6 +84,6 @@ export function resolveExecutionContext(input: {
   return {
     profile: { id: profile.id, name: profile.name, roles: [...profile.roles] },
     branch: { id: branch.id, name: branch.name },
-    environmentOverrides: Object.freeze({ MED315_USERNAME: username, MED315_PASSWORD: password, ...(company ? { MED315_COMPANY: company } : {}), MED315_BRANCH: branch.value })
+    environmentOverrides: Object.freeze({ MED315_USERNAME: username, MED315_PASSWORD: password, ...(company ? { MED315_COMPANY: company } : {}), MED315_BRANCH: branch.value, ...(profile.personaId && values.MED315_QA_KPI_DASHBOARD_PATH?.trim() ? { MED315_QA_KPI_DASHBOARD_PATH: values.MED315_QA_KPI_DASHBOARD_PATH.trim() } : {}) })
   };
 }

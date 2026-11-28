@@ -119,3 +119,15 @@ Chỉ chạy sau release và khi có yêu cầu rõ:
 ```powershell
 .\scripts\record_med315_reception.ps1 -Environment STAGING
 ```
+
+## Pregnancy Recommendation POC (QA/STAGING only)
+
+HOT-001A nằm trong functional suite riêng và không làm thay đổi 206 smoke cases. Cấu hình local ba biến fixture trong `tests/ui_smoke/.env`: `MED315_PREG_TEST_PATIENT_CODE`, `MED315_PREG_TEST_DUE_DATE`, và `MED315_PREG_TEST_GESTATIONAL_AGE`. Không dùng dữ liệu bệnh nhân Production.
+
+```powershell
+cd tests\ui_smoke
+$env:MED315_BASE_URL = 'https://devmeta.315healthcare.com'
+npm run pregnancy:poc
+```
+
+Mutation helper tự từ chối mọi hostname ngoài QA và Staging. Nếu fixture hoặc baseline năm dịch vụ của block 6–11 tuần không phù hợp, POC dừng trước mutation hoặc báo discrepancy thay vì tự điều chỉnh expected result.

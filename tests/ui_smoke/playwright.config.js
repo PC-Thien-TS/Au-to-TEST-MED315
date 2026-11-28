@@ -41,9 +41,13 @@ if (process.env.MED315_CONTROL_EVIDENCE_FILE) {
     outputFile: process.env.MED315_CONTROL_EVIDENCE_FILE
   }]);
 }
+if (process.env.MED315_BATCH_DIR) {
+  reporters.push([path.resolve(__dirname, "reporters", "med315-batch.cjs")]);
+}
 
 module.exports = defineConfig({
   testDir: __dirname,
+  testIgnore: ["**/functional/**", "**/permissions/**"],
   globalSetup: path.resolve(__dirname, "med315", "global-setup.ts"),
   timeout: 60_000,
   retries: 0,
@@ -63,8 +67,8 @@ module.exports = defineConfig({
         '--disable-features=BlockInsecurePrivateNetworkRequests'
       ]
     },
-    screenshot: "only-on-failure",
-    trace: "retain-on-failure",
+    screenshot: ["PAYMENT_PREVIEW", "FULL_E2E"].includes(process.env.MED315_RECEPTION_MODE) ? "off" : "only-on-failure",
+    trace: ["PAYMENT_PREVIEW", "FULL_E2E"].includes(process.env.MED315_RECEPTION_MODE) ? "off" : "retain-on-failure",
     video: "off"
   },
   outputDir: path.join(artifactDir, "test-output")

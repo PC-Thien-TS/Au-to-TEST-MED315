@@ -13,7 +13,7 @@ const clone = value => structuredClone(value);
 
 test('registry loads successfully with unique IDs', () => {
   const tests = getAllTests();
-  assert.equal(tests.length, 15);
+  assert.equal(tests.length, 17);
   assert.equal(new Set(tests.map(entry => entry.id)).size, tests.length);
   assert.doesNotThrow(() => validateTestRegistry(tests));
 });
@@ -30,6 +30,13 @@ test('Warehouse and Reports smoke entries use their Smart Runner specs', () => {
 test('getTestById returns the requested definition', () => {
   assert.equal(getTestById('SMOKE-LOGIN')?.module, 'Login');
   assert.equal(getTestById('missing'), undefined);
+});
+
+test('dedicated KPI report permission entry is QA-only and read-only', () => {
+  const entry = getTestById('KPI-PERMISSION-REPORT');
+  assert.deepEqual(entry.environments, ['QA']);
+  assert.equal(entry.execution.readOnly, true);
+  assert.deepEqual(entry.execution.runner.specFiles, ['med315/permissions/kpi-report-permission.spec.ts']);
 });
 
 test('query results cannot mutate shared registry state', () => {

@@ -41,7 +41,7 @@ test('environment filtering uses registry support', () => {
 test('suite filtering follows the selected environment', () => {
   const functionalQa = { ...warehouse, id: 'FUNCTIONAL-QA', suite: 'Functional', environments: ['QA'] };
   assert.deepEqual(availableSuites([...metadata, functionalQa], 'STAGING'), ['Smoke']);
-  assert.deepEqual(availableSuites([...metadata, functionalQa], 'QA'), ['Smoke', 'Functional']);
+  assert.deepEqual(availableSuites([...metadata, functionalQa], 'QA'), ['Smoke', 'Permission', 'Functional']);
 });
 
 test('module and test filtering cascade', () => {
@@ -85,8 +85,8 @@ test('run payload contains only approved fields and parameters', () => {
 });
 
 test('profile and branch options follow role and environment metadata', () => {
-  const profiles = [{ id: 'DEFAULT', name: 'Default', roles: ['MED315_USER'], environments: ['STAGING'], status: 'ACTIVE' },
-    { id: 'DOCTOR', name: 'Doctor', roles: ['DOCTOR'], environments: ['STAGING'], status: 'ACTIVE' }];
+  const profiles = [{ id: 'DEFAULT', name: 'Default', roles: ['MED315_USER'], environments: ['STAGING'], status: 'ACTIVE', configured: true },
+    { id: 'DOCTOR', name: 'Doctor', roles: ['DOCTOR'], environments: ['STAGING'], status: 'ACTIVE', configured: true }];
   const branches = [{ id: 'DEFAULT_BRANCH', name: 'Configured', environments: ['STAGING'], status: 'ACTIVE' }];
   assert.deepEqual(compatibleProfiles(profiles, warehouse, 'STAGING').map(item => item.id), ['DEFAULT']);
   assert.deepEqual(compatibleBranches(branches, 'STAGING').map(item => item.id), ['DEFAULT_BRANCH']);

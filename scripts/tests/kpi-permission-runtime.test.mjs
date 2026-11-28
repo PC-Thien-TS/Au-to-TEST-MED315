@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { getAllProfiles, isProfileConfigured } from '../../registry/med315-profiles.ts';
+import { getTestById } from '../../registry/med315-test-registry.ts';
+import { getProfileMetadata } from '../../dashboard/lib/control-center/metadata.ts';
+import { compatibleProfiles } from '../../dashboard/lib/control-center/model.ts';
+import { buildSmartSmokeInvocation } from '../../dashboard/lib/runner-api/adapter.ts';
+import { validateRunRequest } from '../../dashboard/lib/runner-api/validation.ts';
+import { KPI_FEATURE_IDS, KPI_PERSONA_IDS, getPermissionCell } from '../../registry/kpi-permissions.ts';
+import { KPI_FEATURE_RUNTIME, KPI_PERMISSION_PROFILE_IDS, MED315_QA_ORIGIN, assertQaPermissionRuntime, evaluateDeniedBackendProbe, generateKpiAccessCases } from '../../registry/kpi-permission-runtime.ts';
+
+const permissionProfiles = getAllProfiles().filter(profile => profile.personaId);
+const permissionTest = getTestById('PERM-KPI-ACCESS');
+const synthetic = { MED315_QA_PERM_CEO_USERNAME: 'synthetic-user', MED315_QA_PERM_CEO_PASSWORD: 'synthetic-pass', MED315_QA_KPI_DASHBOARD_PATH: '/safe-kpi-path' };
+const source = await Promise.all(['registry/kpi-permission-runtime.ts','tests/ui_smoke/med315/permissions/kpi-access.spec.ts','scripts/run_med315_kpi_permission.ps1'].map(file => readFile(file, 'utf8'))).then(parts => parts.join('\n'));
+
+test('permission runtime profiles are QA-only', () => permissionProfiles.forEach(profile => assert.deepEqual(profile.environments, ['QA'])));
+test('no permission profile supports STAGING', () => permissionProfiles.forEach(profile => assert.equal(profile.environments.includes('STAGING'), false)));
+test('no permission profile supports PRODUCTION', () => permissionProfiles.forEach(profile => assert.equal(profile.environments.includes('PRODUCTION'), false)));
+test('no actual credentials stored in profile source', () => permissionProfiles.forEach(profile => assert.equal(JSON.stringify(profile).includes('synthetic-pass'), false)));
+test('missing credential configuration is detected', () => permissionProfiles.forEach(profile => assert.equal(isProfileConfigured(profile, {}), false)));
+test('missing profile does not become PASS', () => assert.throws(() => validateRunRequest({ testId:'PERM-KPI-ACCESS',environment:'QA',profileId:'MISSING',branchId:'DEFAULT_BRANCH',parameters:{} }), /Unknown profileId/));
+test('profile persona matches PERM-001 persona', () => assert.deepEqual(permissionProfiles.map(x => x.personaId), [...KPI_PERSONA_IDS]));
+test('wrong-role profile is rejected', () => assert.throws(() => validateRunRequest({ testId:'PERM-KPI-ACCESS',environment:'QA',profileId:'DEFAULT',branchId:'DEFAULT_BRANCH',parameters:{} }), /incompatible/));
+test('branch requirement is validated', () => assert.throws(() => validateRunRequest({ testId:'PERM-KPI-ACCESS',environment:'QA',profileId:'PERM_CEO',parameters:{} }), /branchId is required/));
+test('browser metadata contains no credential references or secrets', () => { const text=JSON.stringify(getProfileMetadata()); assert.doesNotMatch(text, /credentialRefs|PASSWORD|synthetic-pass/); });
+
+test('feature locator catalog has all four features', () => assert.deepEqual(Object.keys(KPI_FEATURE_RUNTIME), [...KPI_FEATURE_IDS]));
+test('no TAB1 or TAB2 technical IDs', () => assert.doesNotMatch(JSON.stringify(KPI_FEATURE_RUNTIME), /TAB[1-4]/));
+test('all selectors use semantic feature IDs', () => KPI_FEATURE_IDS.forEach(id => assert.equal(KPI_FEATURE_RUNTIME[id].featureId, id)));
+test('expected access is derived from PERM-001', () => generateKpiAccessCases().forEach(item => assert.equal(item.expected, getPermissionCell(item.personaId,item.featureId).access)));
+test('all 36 cells generate access cases', () => assert.equal(generateKpiAccessCases().length, 36));
+test('DENY UI assertion contract exists', () => assert.match(source, /toHaveCount\(0\)/));
+test('ALLOW accessibility assertion contract exists', () => { assert.match(source, /toBeEnabled/); assert.match(source, /\.click\(\)/); });
+test('forbidden deep-link contract exists', () => Object.values(KPI_FEATURE_RUNTIME).forEach(item => assert.equal(item.deepLink, null)));
+test('backend probe distinguishes all outcomes', () => assert.deepEqual(new Set([evaluateDeniedBackendProbe({performed:false}),evaluateDeniedBackendProbe({performed:true,status:403}),evaluateDeniedBackendProbe({performed:true,status:200,protectedDataReturned:true})]), new Set(['NOT_PROBED_SAFE_ENDPOINT_UNKNOWN','PASS','FAIL'])));
+test('HTTP 200 protected data cannot pass for DENY', () => assert.equal(evaluateDeniedBackendProbe({performed:true,status:200,protectedDataReturned:true}),'FAIL'));
+test('backend not probed cannot be marked PASS', () => assert.equal(evaluateDeniedBackendProbe({performed:false}),'NOT_PROBED_SAFE_ENDPOINT_UNKNOWN'));
+test('QA-only runtime guard works', () => assert.doesNotThrow(() => assertQaPermissionRuntime('QA',MED315_QA_ORIGIN)));
+test('STAGING execution rejected before browser launch', () => assert.throws(() => assertQaPermissionRuntime('STAGING','https://phongkham-stag.315healthcare.com'),/restricted to QA/));
+test('PRODUCTION execution rejected before browser launch', () => assert.throws(() => assertQaPermissionRuntime('PRODUCTION','https://phongkham.315healthcare.com'),/restricted to QA/));
+test('arbitrary base URL cannot bypass QA guard', () => assert.throws(() => assertQaPermissionRuntime('QA','https://devmeta.315healthcare.com.evil.example'),/approved QA origin/));
+test('raw credential injection rejected', () => assert.throws(() => validateRunRequest({testId:'PERM-KPI-ACCESS',environment:'QA',profileId:'PERM_CEO',branchId:'DEFAULT_BRANCH',username:'x',parameters:{}}),/Unknown request field/));
+test('raw branch injection rejected', () => assert.throws(() => validateRunRequest({testId:'PERM-KPI-ACCESS',environment:'QA',profileId:'PERM_CEO',branchId:'DEFAULT_BRANCH',branch:'x',parameters:{}}),/Unknown request field/));
+test('no business mutation helper exists', () => assert.doesNotMatch(source, /(?:POST|PUT|PATCH|DELETE|fill\(|check\(|setInputFiles)/));
+
+test('permission Registry entry is QA-only and read-only', () => { assert.deepEqual(permissionTest.environments,['QA']); assert.equal(permissionTest.execution.readOnly,true); });
+test('permission Registry entry is hidden outside QA', () => assert.equal(permissionTest.environments.includes('STAGING') || permissionTest.environments.includes('PRODUCTION'), false));
+test('permission profile IDs are unique and complete', () => { assert.equal(new Set(KPI_PERMISSION_PROFILE_IDS).size,9); assert.equal(permissionProfiles.length,9); });
+test('configured permission profile can be selected by role', () => { const profile={...getProfileMetadata().find(x=>x.id==='PERM_CEO'),configured:true}; assert.deepEqual(compatibleProfiles([profile],permissionTest,'QA').map(x=>x.id),['PERM_CEO']); });
+test('unconfigured permission profile is not selectable', () => { const profile={...getProfileMetadata().find(x=>x.id==='PERM_CEO'),configured:false}; assert.deepEqual(compatibleProfiles([profile],permissionTest,'QA'),[]); });
+test('permission launcher uses controlled argument array and QA', () => { const invocation=buildSmartSmokeInvocation({runnerType:'PLAYWRIGHT_PERMISSION',environment:'QA',module:'KpiPermission',parameters:{workers:1,retries:0,headed:false},roleAliases:['CEO']}); assert.equal(invocation.shell,false); assert.ok(invocation.args.includes('QA')); assert.ok(invocation.args.includes('CEO')); });
+test('permission launcher contains no credentials in arguments', () => { const invocation=buildSmartSmokeInvocation({runnerType:'PLAYWRIGHT_PERMISSION',environment:'QA',module:'KpiPermission',parameters:{workers:1,retries:0,headed:false},roleAliases:['CEO']}); assert.doesNotMatch(invocation.args.join(' '),/username|password|synthetic/i); });
+test('configured status requires credentials and dashboard path', () => { const profile=permissionProfiles.find(x=>x.id==='PERM_CEO'); assert.equal(isProfileConfigured(profile,synthetic),true); assert.equal(isProfileConfigured(profile,{...synthetic,MED315_QA_KPI_DASHBOARD_PATH:''}),false); });

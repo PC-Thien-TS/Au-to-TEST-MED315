@@ -49,7 +49,7 @@ test('matches allowlist entries by exact hostname, method, and pathname', () => 
 test('blocks known and unknown potentially mutating Production requests', () => {
   assert.equal(
     classifyProductionRequest('PUT', `${production}/api/DiemThuong/UpdateDiemNamTruoc`, production).action,
-    'block'
+    'stub'
   );
   assert.equal(classifyProductionRequest('POST', `${production}/api/BenhNhan/Create`, production).action, 'block');
   assert.equal(classifyProductionRequest('PUT', `${production}/api/BenhNhan/1`, production).action, 'block');
@@ -59,6 +59,37 @@ test('blocks known and unknown potentially mutating Production requests', () => 
   for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
     assert.equal(classifyProductionRequest(method, 'https://external.example/api/UnknownAction', production).action, 'block');
   }
+});
+
+test('stubs the exact unimplemented points update without Production traffic', async () => {
+  let routeHandler;
+  let continued = false;
+  let fulfilled;
+  const context = {
+    async route(_pattern, handler) {
+      routeHandler = handler;
+    }
+  };
+  const guard = await installProductionReadOnlyGuard(context, production);
+  const route = {
+    request() {
+      return {
+        method: () => 'PUT',
+        url: () => `${production}/api/DiemThuong/UpdateDiemNamTruoc`
+      };
+    },
+    async continue() {
+      continued = true;
+    },
+    async fulfill(response) {
+      fulfilled = response;
+    }
+  };
+
+  await routeHandler(route);
+  assert.equal(continued, false);
+  assert.deepEqual(fulfilled, { status: 200, contentType: 'application/json', body: '{}' });
+  assert.doesNotThrow(() => guard.assertNoBlockedRequests());
 });
 
 test('does not change QA or Staging request behavior', () => {

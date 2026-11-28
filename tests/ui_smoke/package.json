@@ -4,7 +4,8 @@
   "private": true,
   "description": "Playwright UI smoke tests for ai_test_system",
   "scripts": {
-    "smoke": "playwright test"
+    "smoke": "playwright test",
+    "pregnancy:poc": "playwright test --config=playwright.pregnancy.config.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.54.2"

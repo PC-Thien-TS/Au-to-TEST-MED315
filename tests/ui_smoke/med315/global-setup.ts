@@ -59,7 +59,11 @@ async function globalSetup(config: FullConfig): Promise<void> {
         if (isProductionReadOnlyGuardError(error)) {
           throw error;
         }
-        // Missing, malformed, or expired state is recreated below.
+        if (error instanceof Error &&
+            (error.message.includes('BLOCKED_ENVIRONMENT:') || error.message.includes('BLOCKED_AUTHORIZATION:'))) {
+          throw error;
+        }
+        // Invalid or expired state is recreated below; transient frontend failure is not auth failure.
       }
     }
 

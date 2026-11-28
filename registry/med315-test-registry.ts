@@ -1,7 +1,7 @@
 export const ENVIRONMENTS = ['QA', 'STAGING', 'PRODUCTION'] as const;
-export const SUITES = ['Smoke', 'Functional', 'API', 'E2E'] as const;
+export const SUITES = ['Smoke', 'Functional', 'Permission', 'API', 'E2E'] as const;
 export const TEST_STATUSES = ['ACTIVE', 'QUARANTINED', 'DISABLED'] as const;
-export const RUNNER_TYPES = ['SMART_SMOKE', 'PLAYWRIGHT_FUNCTIONAL'] as const;
+export const RUNNER_TYPES = ['SMART_SMOKE', 'PLAYWRIGHT_FUNCTIONAL', 'PLAYWRIGHT_PERMISSION'] as const;
 export const TEST_MODULES = [
   'All',
   'Login',
@@ -17,7 +17,8 @@ export const TEST_MODULES = [
   'Reports',
   'MasterData',
   'SmsZns',
-  'Other'
+  'Other',
+  'KpiPermission'
 ] as const;
 
 export type TestEnvironment = typeof ENVIRONMENTS[number];
@@ -150,7 +151,31 @@ function smokeEntry(module: TestModule, specFiles: readonly string[]): TestDefin
 const registryDefinitions: TestDefinition[] = [
   smokeEntry('All', Object.values(smokeSpecs)),
   ...Object.entries(smokeSpecs).map(([module, specFile]) =>
-    smokeEntry(module as TestModule, [specFile]))
+    smokeEntry(module as TestModule, [specFile])),
+  {
+    id: 'PERM-KPI-ACCESS',
+    name: 'KPI Permission Access',
+    description: 'QA-only KPI tab and forbidden-access validation for one configured permission profile.',
+    module: 'KpiPermission',
+    suite: 'Permission',
+    environments: ['QA'],
+    roles: ['CEO','IT_DIRECTOR','GD_CM_NHI','GD_CM_SAN','TONG_QLVH','QLVH_CLUSTER','DOCTOR_LEAD','DOCTOR','CSKH'],
+    status: 'ACTIVE',
+    execution: { readOnly: true, runnerType: 'PLAYWRIGHT_PERMISSION', runner: { module: 'KpiPermission', specFiles: ['med315/permissions/kpi-access.spec.ts'] } },
+    parameters: commonSmokeParameters
+  },
+  {
+    id: 'KPI-PERMISSION-REPORT',
+    name: 'KPI Work Performance Report Permission',
+    description: 'Dedicated QA-only permission suite for Báo cáo hiệu suất làm việc.',
+    module: 'KpiPermission',
+    suite: 'Permission',
+    environments: ['QA'],
+    roles: ['CEO','IT_DIRECTOR','GD_CM_NHI','GD_CM_SAN','TONG_QLVH','QLVH_CLUSTER','DOCTOR_LEAD','DOCTOR','CSKH'],
+    status: 'ACTIVE',
+    execution: { readOnly: true, runnerType: 'PLAYWRIGHT_PERMISSION', runner: { module: 'KpiPermission', specFiles: ['med315/permissions/kpi-report-permission.spec.ts'] } },
+    parameters: commonSmokeParameters
+  }
 ];
 
 function deepFreeze<T>(value: T): Readonly<T> {

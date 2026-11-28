@@ -13,6 +13,17 @@ const PRODUCTION_READ_ONLY_ALLOWLIST = new Map([
   ['PUT /api/PhanQuyenHeThong/CheckPhanQuyenNguoiDung', 'checks user permissions without changing them']
 ]);
 
+// The Production frontend currently calls this unimplemented operation after
+// authentication. Stub it locally so login can finish without sending a
+// potentially mutating request to Production.
+const PRODUCTION_READ_ONLY_STUBS = new Map([
+  ['PUT /api/DiemThuong/UpdateDiemNamTruoc', {
+    status: 200,
+    contentType: 'application/json',
+    body: '{}'
+  }]
+]);
+
 class ProductionReadOnlyGuardError extends Error {
   constructor(method, pathname) {
     super(`Production read-only guard blocked request: ${method} ${pathname}`);
@@ -51,6 +62,10 @@ function classifyProductionRequest(method, requestUrl, targetBaseUrl) {
     return { action: 'block', reason: 'cross-origin mutating request', method: normalizedMethod, pathname };
   }
 
+  if (PRODUCTION_READ_ONLY_STUBS.has(`${normalizedMethod} ${pathname}`)) {
+    return { action: 'stub', reason: 'unimplemented operation stubbed without Production traffic', method: normalizedMethod, pathname };
+  }
+
   const allowReason = PRODUCTION_READ_ONLY_ALLOWLIST.get(`${normalizedMethod} ${pathname}`);
   if (allowReason) {
     return { action: 'allow', reason: allowReason, method: normalizedMethod, pathname };
@@ -76,6 +91,10 @@ async function installProductionReadOnlyGuard(context, targetBaseUrl) {
       await route.continue();
       return;
     }
+    if (decision.action === 'stub') {
+      await route.fulfill(PRODUCTION_READ_ONLY_STUBS.get(`${decision.method} ${decision.pathname}`));
+      return;
+    }
 
     blocked.push(new ProductionReadOnlyGuardError(decision.method, decision.pathname));
     await route.abort('blockedbyclient');
@@ -99,6 +118,7 @@ function isProductionReadOnlyGuardError(error) {
 module.exports = {
   PRODUCTION_HOST,
   PRODUCTION_READ_ONLY_ALLOWLIST,
+  PRODUCTION_READ_ONLY_STUBS,
   ProductionReadOnlyGuardError,
   classifyProductionRequest,
   installProductionReadOnlyGuard,
